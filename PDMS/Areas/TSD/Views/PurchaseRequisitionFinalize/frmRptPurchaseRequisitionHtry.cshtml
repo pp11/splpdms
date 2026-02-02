@@ -1,0 +1,96 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/TSD/ngCode/frmRptPurchaseRequisitionHtry.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmRptPurchaseRequisitionHtry">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="PurchaseRequisitionHtryForReport()" ng-class="{'btn-transparent': frmRptPurchaseRequisitionHtry.$invalid}" ng-disabled="frmRptPurchaseRequisitionHtry.$invalid"><i class="fa fa-save"></i>Generate</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+
+                <div class="form-group">
+
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">Select Project</label>
+                    </div>
+                    <div class="col-md-7">
+
+                        <ui-select class="form-control form-white input-sm" ng-model="frmRptPurchaseRequisitionHtry.ProjectInfo" theme="select2" required ng-change="GetProjectinfo()">
+                            <ui-select-match placeholder="Select Project">{{$select.selected.ProjectNo}}</ui-select-match>
+                            <ui-select-choices repeat=" employee in Employees | propsFilter: {ProjectNo: $select.search, GenericStrength: $select.search, DosageName: $select.search, TherapeuticName: $select.search}">
+                                <div ng-bind-html="employee.ProjectNo | highlight: $select.search"></div>
+                                <small>
+                                    Generic.: <span ng-bind-html="''+employee.GenericStrength | highlight: $select.search"></span> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+                                    Dosage: <span ng-bind-html="''+employee.DosageName | highlight: $select.search"></span> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+                                    Therapeutic: <span ng-bind-html="''+employee.TherapeuticName | highlight: $select.search"></span>
+                                </small>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Generic Name & Strength</label>
+                    </div>
+                    <div class="col-md-9">
+                        @*<input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" disabled required>*@
+                        <textarea class="form-control  input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Therapeutic Class</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="TherapeuticName" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Dosage Form</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="DosageName" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Company</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="CompanyName" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Company Unit</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="CompUnitName" disabled>
+                    </div>
+                </div>
+                <br/>
+                <div class="row" style="margin-left: -2px; margin-right: -2px;">
+                    <div id="gridItemProjectMap" ui-grid="gridPurchaseRequisitionHtryOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-row-edit ui-grid-edit class="grid" style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns ui-grid-exporter></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

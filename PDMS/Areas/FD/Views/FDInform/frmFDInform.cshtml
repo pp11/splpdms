@@ -1,0 +1,195 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/FD/ngCode/frmFDInform.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmFDInform">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmFDInform.$invalid || isDisable}" ng-disabled="frmFDInform.$invalid || isDisable" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetPDInformList()" ng-hide="SearchPerm == 'NO'"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>Project Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required ">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                            <input type="hidden" ng-model="uiID"/>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            @*<input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" disabled required>*@
+                            <textarea class="form-control  input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Remarks</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmFDInform.Remarks.$error.maxlength}">
+                            @*<input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" disabled required>*@
+                            <textarea class="form-control form-white input-sm" rows="1" id="Remarks" ng-maxlength="250" name="Remarks" ng-model="Remarks"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Item Information</legend>
+                    <div class="row" style="margin-left: -2px; margin-right: -2px;">
+                        <button class="btn btn-sm btn-embossed btn-primary btn-rounded" data-toggle="modal" data-target="#ApiInfoModal"><i class="fa fa-plus"></i>&nbspAdd Item</button>
+                        <div id="gridApiInfo" ui-grid="gridApiInfoOptions" ui-grid-cell-selection ui-grid-cellNav class="grid" style="height: 175px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </fieldset>
+
+                <br/>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ApiInfoModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Item Information</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="row">
+                            <div class="form-horizontal" ng-form="frmApiInfo">
+                                <fieldset>
+                                    <legend>Item Information</legend>
+                                    <div class="form-group">
+
+                                        <div class="col-md-2">
+                                            <label class="control-label  input-sm required">Item Type</label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <ui-select class="form-control form-white input-sm" ng-model="frmApiInfo.ItemType" theme="select2" ng-disabled="disabled" required ng-change="SetItemInfo()">
+                                                <ui-select-match placeholder="Select a Item">{{$select.selected.ItemTypeName}}</ui-select-match>
+                                                <ui-select-choices repeat="itemType in ItemType | propsFilter: {ItemTypeName: $select.search}">
+                                                    <div ng-bind-html="itemType.ItemTypeName | highlight: $select.search"></div>
+                                                </ui-select-choices>
+                                            </ui-select>
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <label class="control-label  input-sm required">Availability</label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            @*<textarea class="form-control form-white input-sm " rows="1" id="Availability" ng-model="AvailabilityNodal"></textarea>*@
+                                            <select class="form-control form-white input-sm " id="AvailabilityModal" ng-model="AvailabilityModal" ng-init="AvailabilityModal='Yes'" required>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                            <label class="control-label  input-sm required">Item Name</label>
+                                        </div>
+                                        <div class="col-md-10" ng-class="{'has-error':frmApiInfo.ItemNameModal.$error.maxlength}">
+                                            <textarea class="form-control form-white input-sm" rows="1" id="ItemName" ng-maxlength="250" name="ItemNameModal" ng-model="ItemNameModal" required></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                            <label class="control-label  input-sm">Comments</label>
+                                        </div>
+                                        <div class="col-md-10" ng-class="{'has-error':frmApiInfo.CommentsModal.$error.maxlength}">
+                                            <textarea class="form-control form-white input-sm" rows="1" id="Comment" name="CommentsModal" ng-maxlength="250" ng-model="CommentsModal"></textarea>
+                                        </div>
+                                    </div>
+                                    <br/>
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            @*<input type="button" class="btn btn-embossed btn-primary btn-rounded btn-sm" value="Add Data" ng-click="addItemGridReferenceProductOptions()" ng-class="{'btn-transparent': frmReferenceProduct.$invalid}" ng-disabled="frmReferenceProduct.$invalid" ng-hide="ViewPerm == 'NO'" />*@
+                                            <button class="btn btn-sm btn-success " ng-click="addRowToItemGrid()" ng-class="{'btn-transparent': frmApiInfo.$invalid}" ng-disabled="frmApiInfo.$invalid"><i class="fa fa-plus"></i>&nbspAdd Data</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ProjectListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProposalList" ui-grid="gridProposalListOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="FDInformModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title"> Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridFDInformList" ui-grid="gridFDInformListOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

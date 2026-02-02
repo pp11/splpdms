@@ -1,0 +1,204 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<script src="~/Areas/Transaction/ngCode/frmProposalReceivingByTSD.js"></script>
+
+<div ng-app="myApp" ng-controller="proposalReceivingByTSDCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmProposalReceivingByTSD">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+
+                        <div class="text-right  m-t-10">
+                            <input type="button" class="btn btn-embossed btn-primary btn-rounded" value="{{btnSaveValue}}" ng-click="SaveData()" ng-class="{'btn-transparent': frmProposalReceivingByTSD.$invalid}" ng-disabled="frmProposalReceivingByTSD.$invalid" ng-hide="ViewPerm == 'NO'" />
+                            <input type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()" value="Reset" />
+                            <input type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetApprovedProposalList()" value="Search" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>New Product Proposal Information</legend>
+                    <div class="form-group input-sm ">
+
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label pull-right">Proposal No</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control input-sm" id="ProposalReceivingByTSDNo" placeholder="" ng-model="uiCode" disabled>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="field-2" class="control-label  pull-right">Proposal Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="ProposalReceivingByTSDDate" placeholder="" ng-model="ProposalReceivingByTSDDate" disabled required>
+                            <input type="hidden" ng-model="uiID" />
+                        </div>
+                    </div>
+
+                    <div class="form-group input-sm ">
+
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label pull-right ">Nature of the Product</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="NatureOfProduct" ng-model="NatureOfProduct" required disabled>
+                            @*<ui-select class="form-control  input-sm" ng-model="frmProposalReceivingByTSD.NatureOfProduct" theme="select2" ng-disabled="disabled" required>
+                                    <ui-select-match placeholder="Select a Nature Of Product">{{$select.selected.ProductNatureName}}</ui-select-match>
+                                    <ui-select-choices repeat="natureOfProduct.ProductNatureCode as natureOfProduct in NatureOfProducts | propsFilter: {ProductNatureName: $select.search}">
+                                        <div ng-bind-html="natureOfProduct.ProductNatureName | highlight: $select.search"></div>
+                                    </ui-select-choices>
+                                </ui-select>*@
+                        </div>
+                        <div class="col-md-2">
+                            <label for="field-2" class="control-label  pull-right">Therapeutic Class</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="TherapeuticClass" placeholder="" ng-model="TherapeuticClass" disabled>
+                            @*<ui-select class="form-control  input-sm" ng-model="frmProposalReceivingByTSD.TherapeuticClass" theme="select2" ng-disabled="disabled" required>
+                                    <ui-select-match placeholder="Select a Therapeutic Class">{{$select.selected.TherapeuticName}}</ui-select-match>
+                                    <ui-select-choices repeat="therapeuticClass.TherapeuticCode as therapeuticClass in TherapeuticClasses | propsFilter: {TherapeuticName: $select.search}">
+                                        <div ng-bind-html="therapeuticClass.TherapeuticName | highlight: $select.search"></div>
+                                    </ui-select-choices>
+                                </ui-select>*@
+                        </div>
+                    </div>
+                    <div class="form-group input-sm">
+
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label pull-right ">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" required disabled>
+                        </div>
+                    </div>
+                    <div class="form-group input-sm">
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label pull-right">Indication/Usage</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control  " id="Indication" ng-model="Indication" placeholder="" disabled></textarea>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="form-group input-sm">
+
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label pull-right ">Dosage Form</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm" required disabled>
+                            @*<ui-select class="form-control  input-sm" ng-model="frmProposalReceivingByTSD.DosageForm" theme="select2" ng-disabled="disabled" required>
+                                    <ui-select-match placeholder="Select a Dosage Form">{{$select.selected.DosageName}}</ui-select-match>
+                                    <ui-select-choices repeat="dosageForm.DosageCode as dosageForm in DosageForms | propsFilter: {DosageName: $select.search}">
+                                        <div ng-bind-html="dosageForm.DosageName | highlight: $select.search"></div>
+                                    </ui-select-choices>
+                                </ui-select>*@
+                        </div>
+                        <div class="col-md-2">
+                            <label for="field-2" class="control-label  pull-right ">Pack Size</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="PackSize" placeholder="" ng-model="PackSize" required disabled>
+                            @*<ui-select class="form-control  input-sm" ng-model="frmProposalReceivingByTSD.PackSize" theme="select2" ng-disabled="disabled" required>
+                                    <ui-select-match placeholder="Select a PackSize">{{$select.selected.PackSizeName}}</ui-select-match>
+                                    <ui-select-choices repeat="packSize.PackSizeCode as packSize in PackSizes | propsFilter: {PackSizeName: $select.search}">
+                                        <div ng-bind-html="packSize.PackSizeName | highlight: $select.search"></div>
+                                    </ui-select-choices>
+                                </ui-select>*@
+                        </div>
+                    </div>
+                    <div class="form-group input-sm">
+
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label pull-right ">Route Of Administration</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="RouteOfAdministration" ng-model="RouteOfAdministration" required disabled>
+                            @*<ui-select class="form-control  input-sm" ng-model="frmProposalReceivingByTSD.RouteOfAdministration" theme="select2" ng-disabled="disabled" required>
+                                    <ui-select-match placeholder="Select a Admin Name">{{$select.selected.RouteOfAdminName}}</ui-select-match>
+                                    <ui-select-choices repeat="routeOfAdministration.RouteOfAdminCode as routeOfAdministration in RouteOfAdministrations | propsFilter: {RouteOfAdminName: $select.search}">
+                                        <div ng-bind-html="routeOfAdministration.RouteOfAdminName | highlight: $select.search"></div>
+                                    </ui-select-choices>
+                                </ui-select>*@
+                        </div>
+                        <div class="col-md-2">
+                            <label for="field-2" class="control-label  pull-right ">Packaging </label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="Packaging" ng-model="Packaging" required disabled>
+                            @*<ui-select class="form-control  input-sm" ng-model="frmProposalReceivingByTSD.Packaging" theme="select2" ng-disabled="disabled" required>
+                                    <ui-select-match placeholder="Select a Packaging">{{$select.selected.PackagingName}}</ui-select-match>
+                                    <ui-select-choices repeat="packaging.PackagingCode as packaging in Packagings | propsFilter: {PackagingName: $select.search}">
+                                        <div ng-bind-html="packaging.PackagingName | highlight: $select.search"></div>
+                                    </ui-select-choices>
+                                </ui-select>*@
+                        </div>
+                    </div>
+                    <div class="form-group input-sm">
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label pull-right">Tentative Price Range</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control  " id="TentativePriceRange" ng-model="TentativePriceRange" disabled />
+                        </div>
+                    </div>
+
+                    <div class="form-group input-sm">
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label pull-right">Reference</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control  " id="Reference" ng-model="Reference" disabled> </textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div id="gridAssignCompanyDtl" ui-grid="gridAssignCompanyDtlOptions" class="grid" style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+            </div>
+        </div>
+    </div>
+
+    @*<div class="modal fade" id="companyInfoModal" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridCompanyInfo" ui-grid="gridCompanyInfoOptions" class="grid" style="padding-left: 1%; height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+    <div class="modal fade" id="ApprovedProposalModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridApprovedProposal" ui-grid="gridApprovedProposalOptions" class="grid" style="padding-left: 1%; height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

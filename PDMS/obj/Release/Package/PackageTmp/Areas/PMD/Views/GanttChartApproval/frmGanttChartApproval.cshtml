@@ -1,0 +1,166 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Areas/PMD/ngCode/frmGanttChartApproval.js"></script>
+
+<div ng-app="myApp" ng-controller="GanttChartApprovalCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmGanttChartApproval">
+        <div ng-init="frmGanttChartApproval.Department='@ViewData["Department"]'"></div>
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmGanttChartApproval.$invalid || isDisable }" ng-disabled="frmGanttChartApproval.$invalid || isDisable " ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetGanttChartApprovalList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>Project Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required ">Project No</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  form-white  input-sm clickable" id="ProjectNo" placeholder="Please Double Click Here" ng-dblclick="GetProjectList()" readonly ng-model="ProjectNo" required>
+                            <input type="hidden" ng-model="uiID" />
+                            <input type="hidden" ng-model="uiCode" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm  ">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="DosageName" ng-model="DosageName" disabled required>
+                        </div>
+                        @*<div class="col-md-3">
+                            <label for="field-2" class="control-label input-sm">Time Line</label>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" class="form-control input-sm" id="GanttChartApprovalDate" ng-model="GanttChartApprovalDate" disabled>
+                        </div>*@
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea type="text" class="form-control  input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                    </div>
+                    @*<div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Initiated By</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="PreparedBy" ng-model="PreparedBy" disabled required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm ">Initiated Date</label>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" class="form-control  input-sm" id="PreparedDate" ng-model="PreparedDate" disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Remarks</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control input-sm" id="Remarks" ng-model="Remarks" readonly>
+                        </div>
+                    </div>*@
+                </fieldset>
+                <br />
+                <fieldset>
+                    <legend>Approval</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required"> Status</label>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-control form-white input-sm" id="ApprovalStatus" ng-model="ApprovalStatus" required ng-init="ApprovalStatus=''" required>
+                                <option value="">Please Select</option>
+                                <option value="Approved">Approved</option>
+                                <option value="NotApproved">Not Approved</option>
+                                <option value="OnHold">On Hold</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Date</label>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" class="form-control input-sm" id="ApprovalDate" ng-model="ApprovalDate" required disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm ">Comments</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmGanttChartApproval.Comments.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="Comments" name="Comments" ng-maxlength="250" ng-model="Comments" placeholder=""></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllProposalModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project  List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridAllProposal" ui-grid="gridAllProposalOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="GanttChartApprovalModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project  List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridGanttChartApproval" ui-grid="gridGanttChartApprovalOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

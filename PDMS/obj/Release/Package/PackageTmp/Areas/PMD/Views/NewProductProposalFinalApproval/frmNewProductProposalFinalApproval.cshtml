@@ -1,0 +1,208 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<style>
+    .grey .ui-grid-cell-contents {
+        background-color: #91e085;
+    }
+    
+</style>
+<script src="~/Areas/PMD/ngCode/frmNewProductProposalFinalApproval.js"></script>
+
+<div ng-app="myApp" ng-controller="NewProductProposalFinalApprovalCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmNewProductProposalFinalApproval">
+        <div ng-init="frmNewProductProposalFinalApproval.Department='@ViewData["Department"]'"></div>
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmNewProductProposalFinalApproval.$invalid}" ng-disabled="frmNewProductProposalFinalApproval.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetExistingProjectFilnalApprovalList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>Project Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">Proposal No</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control form-white input-sm clickable" placeholder="Please Double Click Here" ng-model="ProposalNo" id="ProposalNo" ng-dblclick="GetNewProductProposalFinalApprovalList()" readonly required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" placeholder="" ng-model="ProjectNo" disabled>
+                            <input type="hidden" ng-model="uiID" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Generic Name  & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" required disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Therapeutic Class</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control  input-sm" id="TherapeuticClass" placeholder="" ng-model="TherapeuticClass" disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control input-sm" id="DosageForm" ng-model="DosageForm" required disabled>
+                        </div>
+                        <div class="col-md-2" style="display: none">
+                            <label class="control-label  input-sm ">Status </label>
+                        </div>
+                        <div class="col-md-3" style="display: none">
+                            <input type="text" class="form-control input-sm" id="MfrStatus" placeholder="" ng-model="MfrStatus" disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Initiated By</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control input-sm" id="InitiatedBy" ng-model="InitiatedBy" required disabled>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm ">Initiated Date </label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="InitiatedDate" placeholder="" ng-model="InitiatedDate" required disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm ">Indication/Usage</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control input-sm " id="Indication" rows="1" ng-model="Indication" placeholder="" disabled></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend class="collapsable clickable"><i class="fa fa-plus-square-o"></i>Recommendation</legend>
+                    <div class="row" style="margin-left: -2px;">
+                        <div id="gridNewProductProposalRecommendation" ui-grid="gridNewProductProposalRecommendationOptions" class="grid" style=" height: 210px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Decision of Approval Authority</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Approval Status</label>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-white input-sm" id="ApprovalStatus" ng-model="ApprovalStatus" required ng-init="ApprovalStatus=''" required>
+                                <option value="">Please Select</option>
+                                <option value="Approved">Approved</option>
+                                <option value="NotApproved">Not Approved</option>
+                                <option value="OnHold">On Hold</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Approval Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="ApprovalDate" ng-model="ApprovalDate" required disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm ">Comments</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmNewProductProposalFinalApproval.Comments.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="Comments" name="Comments" ng-maxlength="500" ng-model="Comments" placeholder=""></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend class="collapsable clickable"><i class="fa fa-plus-square-o"></i>Document Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm ">Document Name</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmNewProductProposalFinalApproval.DocName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="DocName" name="DocName" ng-maxlength="50" ng-model="DocName">
+                            @*<input type="hidden" id="DocTrackNo" ng-model="DocTrackNo">*@
+                        </div>
+                        <div class="col-md-4">
+                            <input type="file" style="background-color: #e2ebef;" class="form-control form-white input-sm" id="DocFile" ng-model="DocFile">
+                        </div><div class="col-md-2">
+                            @*<input type="button" class="btn btn-sm btn-embossed btn-success btn-rounded " value="Upload" ng-class="{'btn-transparent': frmMFRDosageFormAnalysis.$invalid}" ng-disabled="frmMFRDosageFormAnalysis.$invalid" ng-click="UploadDocument('MFRDosageFormAnalysis','ProposalNo')">*@
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-class="{'btn-transparent': frmMFRDosageFormAnalysis.DocName.$error.maxlength}" ng-disabled="frmMFRDosageFormAnalysis.DocName.$error.maxlength" ng-click="UploadDocument('NewProductProposalFinalApproval','ProposalNo')"><i class="fa fa-upload"></i>&nbspUpload</button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left: -2px;">
+                        @*<div id="gridDocuments" ui-grid="gridDocumentOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-row-edit ui-grid-edit class="grid" style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>*@
+                        <div id="gridDo" ui-grid="gridDocOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </fieldset>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="NewProductProposalFinalApprovalModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Proposal List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridNewProductProposalFinalApproval" ui-grid="gridNewProductProposalFinalApprovalOptions" ui-grid-pagination class="grid" style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="ExistingProjectApprovalModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Proposal List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridExistingProjectApproval" ui-grid="gridExistingProjectApprovalListOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

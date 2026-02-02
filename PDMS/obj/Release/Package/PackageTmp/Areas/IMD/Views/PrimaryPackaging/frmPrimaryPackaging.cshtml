@@ -1,0 +1,295 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<script src="~/Areas/IMD/ngCode/frmPrimaryPackaging.js"></script>
+
+<div ng-app="myApp" ng-controller="PrimaryPackagingCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmPrimaryPackaging">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmPrimaryPackaging.$invalid}" ng-disabled="frmPrimaryPackaging.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-click="GetPrimaryPackagingMstList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>Project Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required ">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="hidden" class="form-control  input-sm" id="PrimaryPackagingID" ng-model="PrimaryPackagingID">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm  ">Generic & Strength</label>
+                        </div>
+                        <div class="col-md-10">
+                            <textarea class="form-control input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label pull-right input-sm ">Therapeutic class</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="TherapeuticClass" ng-model="TherapeuticClass" disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend class="collapsable clickable"><i class="fa fa-plus-square-o"></i>Artwork Design(CCS)</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm">Start Time</label>
+                        </div>
+                        <div class="col-md-2">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="ArtworkStartDate" readonly placeholder="Calendar" ng-model="ArtworkStartDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-1">
+                            <label class="control-label pull-right input-sm ">End Time</label>
+                        </div>
+                        <div class="col-md-2">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="ArtworkEndDate" readonly placeholder="Calendar" ng-model="ArtworkEndDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-1">
+                            <label class="control-label pull-right input-sm">Remarks </label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmPrimaryPackaging.ArtworkRemarks.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="ArtworkRemarks" ng-maxlength="500" name="ArtworkRemarks" ng-model="ArtworkRemarks" placeholder="Remarks"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend class="collapsable clickable"><i class="fa fa-plus-square-o"></i>Primary Packaging Approval Details</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm">Inform Date</label>
+                        </div>
+                        <div class="col-md-2">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="InformToOtherDate" readonly placeholder="Calendar" ng-model="InformToOtherDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-1">
+                            <label class="control-label pull-right input-sm ">Approval Date</label>
+                        </div>
+                        <div class="col-md-2">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="ApprovalDate" readonly placeholder="Calendar" ng-model="ApprovalDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-1">
+                            <label class="control-label pull-right input-sm">Remarks </label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmPrimaryPackaging.Remarks.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="Remarks" ng-maxlength="150" name="Remarks" ng-model="Remarks" placeholder="Remarks"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Printer Details</legend>
+                    <div class="row" style="margin-left: -2px;margin-right: -2px;">
+                        <div class="row" style="margin-left: -2px;margin-right: -2px;">
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" data-toggle="modal" ng-click="ShowDataPopUp()"><i class="fa fa-plus"></i>&nbspAdd Item</button>
+                            <div id="gridPrinterDetails" ui-grid="gridPrinterDetailsOptions" ui-grid-cell-selection ui-grid-cellNav class="grid" style=" height: 175px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Document Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm ">Document Name</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmPrimaryPackaging.DocName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="DocName" name="DocName" ng-maxlength="50" ng-model="DocName">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="file" style="background-color: #e2ebef;" class="form-control form-white input-sm" id="DocFile" ng-model="DocFile">
+                        </div><div class="col-md-2">
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-click="UploadDocument('PrimaryPackaging','PrimaryPackagingID')"><i class="fa fa-upload"></i>&nbspUpload</button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left: -2px;">
+                        <div id="gridDo" ui-grid="gridDocOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllProjectModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridAllProject" ui-grid="gridAllProjectOptions" ui-grid-pagination class="grid" style="height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="PrimaryPackagingModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Primary Packaging Development List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridPrimaryPackagingModal" ui-grid="gridPrimaryPackagingOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="PrinterDetailsModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Printer Details</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="form-horizontal" ng-form="frmPrinterDetails">
+                                <fieldset>
+                                    <legend>Printer Details</legend>
+
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                            <label class="control-label required  input-sm required">Type</label>
+                                        </div>
+                                        <div class="col-md-3" ng-class="{'has-error':frmPrinterDetails.Type.$error.maxlength}">
+                                            <input type="text" class="form-control form-white  input-sm" id="Type" ng-maxlength="250" name="Type" ng-model="Type" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="control-label  input-sm required">Printer Name</label>
+                                        </div>
+                                        <div class="col-md-3" ng-class="{'has-error':frmPrinterDetails.PrinterName.$error.maxlength}">
+                                            <input type="text" class="form-control form-white input-sm" id="PrinterName" ng-maxlength="250" name="PrinterName" ng-model="PrinterName" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                            <label class="control-label  input-sm required">Output To Printer</label>
+                                        </div>
+                                        <div class="col-md-3" ng-class="{'has-error':frmPrinterDetails.OutputToPrinter.$error.maxlength}">
+                                            <input type="text" class="form-control form-white input-sm" id="OutputToPrinter" ng-maxlength="50" name="OutputToPrinter" ng-model="OutputToPrinter" required>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <label class="control-label  input-sm required">Machine Proof Status</label>
+                                        </div>
+                                        <div class="col-md-3" ng-class="{'has-error':frmPrinterDetails.MachineProofStatus.$error.maxlength}">
+                                            <input type="text" class="form-control form-white input-sm" id="MachineProofStatus" ng-maxlength="50" name="MachineProofStatus" ng-model="MachineProofStatus" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                            <label class="control-label  input-sm required">ETA Date</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <datepicker date-format="dd/MM/yyyy"
+                                                        date-week-start-day="0"
+                                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                                <input id="ETADate" placeholder="Calender" ng-model="ETADate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" readonly />
+                                            </datepicker>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="control-label  input-sm required">Delivery Date</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <datepicker date-format="dd/MM/yyyy"
+                                                        date-week-start-day="0"
+                                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                                <input id="DeliveryDate" placeholder="Calender" ng-model="DeliveryDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" readonly />
+                                            </datepicker>
+                                        </div>
+                                    </div>
+
+                                    <br />
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <button class="btn btn-sm btn-success " ng-click="addRowToItemGrid()" ng-class="{'btn-transparent': frmPrinterDetails.$invalid}" ng-disabled="frmPrinterDetails.$invalid"><i class="fa fa-plus"></i>&nbspAdd Data</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

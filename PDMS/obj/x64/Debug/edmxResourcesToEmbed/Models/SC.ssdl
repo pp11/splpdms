@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="PDMS.Models.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Audit_Trail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Action_By" Type="int" />
+    <Property Name="Terminal" Type="varchar" MaxLength="50" />
+    <Property Name="Action_Date" Type="datetime" />
+    <Property Name="Activity_Type" Type="varchar" MaxLength="10" />
+    <Property Name="Action_Form" Type="varchar" MaxLength="50" />
+    <Property Name="Action_Table" Type="varchar" MaxLength="50" />
+    <Property Name="Transaction_ID" Type="int" />
+    <Property Name="Project_Name" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="MailTrack">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ProNo" Type="varchar" MaxLength="50" />
+    <Property Name="TriggerType" Type="varchar" MaxLength="10" />
+    <Property Name="MailTo" Type="varchar" MaxLength="50" />
+    <Property Name="FormName" Type="varchar" MaxLength="50" />
+    <Property Name="MailTime" Type="datetime" />
+    <Property Name="MailStatus" Type="varchar" MaxLength="20" />
+    <Property Name="SpecialMsg" Type="varchar" MaxLength="500" />
+    <Property Name="MailTypeID" Type="int" />
+    <Property Name="SMTPServer" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="MLConf">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MH_ID" Type="int" />
+    <Property Name="SM_ID" Type="int" />
+    <Property Name="SM_Url" Type="varchar" MaxLength="250" />
+    <Property Name="Act_Type" Type="varchar" MaxLength="20" />
+    <Property Name="Dept_Code" Type="varchar" MaxLength="20" />
+    <Property Name="Emp_ID" Type="int" />
+    <Property Name="ML_ID" Type="int" />
+    <Property Name="Notify_For" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="MLMng">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ML_Name" Type="varchar" MaxLength="50" />
+    <Property Name="Mail_Sub" Type="varchar" MaxLength="500" />
+    <Property Name="Mail_Body" Type="varchar" MaxLength="2500" />
+  </EntityType>
+  <EntityType Name="MNConf">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="SM_ID" Type="int" />
+    <Property Name="MH_ID" Type="int" />
+    <Property Name="RL_ID" Type="int" />
+    <Property Name="Sv" Type="varchar" MaxLength="10" />
+    <Property Name="Vw" Type="varchar" MaxLength="10" />
+    <Property Name="Dl" Type="varchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="RL">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Nm" Type="varchar" MaxLength="50" />
+    <Property Name="Priority" Type="int" />
+  </EntityType>
+  <EntityType Name="RLConf">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="RL_ID" Type="int" />
+    <Property Name="Emp_ID" Type="int" />
+  </EntityType>
+  <EntityType Name="RPTConf">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="FormName" Type="varchar" MaxLength="50" />
+    <Property Name="Rpt_ID" Type="int" />
+    <Property Name="RL_ID" Type="int" />
+  </EntityType>
+  <EntityType Name="RPTMng">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="FormName" Type="varchar" MaxLength="50" />
+    <Property Name="ReportName" Type="varchar" MaxLength="150" />
+    <Property Name="RptCode" Type="varchar" MaxLength="150" />
+  </EntityType>
+  <EntityType Name="SecMH">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Seq" Type="int" />
+    <Property Name="Nm" Type="varchar" MaxLength="50" />
+    <Property Name="CssClass" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="SecSM">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Seq" Type="int" />
+    <Property Name="Nm" Type="varchar" MaxLength="100" />
+    <Property Name="Url" Type="varchar" MaxLength="100" />
+    <Property Name="MH_ID" Type="int" />
+    <Property Name="CssClass" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="UserLogin">
+    <Key>
+      <PropertyRef Name="LogID" />
+    </Key>
+    <Property Name="LogID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Username" Type="varchar" MaxLength="50" />
+    <Property Name="Password" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeID" Type="int" />
+    <Property Name="Status" Type="varchar" MaxLength="10" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'PDMS.SC.VW_Login' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="VW_Login">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="EmployeeID" Type="int" Nullable="false" />
+    <Property Name="EmployeeCode" Type="varchar" MaxLength="30" />
+    <Property Name="EmployeeName" Type="varchar" MaxLength="50" />
+    <Property Name="Username" Type="varchar" MaxLength="50" />
+    <Property Name="Password" Type="varchar" MaxLength="50" />
+    <Property Name="Status" Type="varchar" MaxLength="10" />
+    <Property Name="DesignationCode" Type="varchar" MaxLength="10" />
+    <Property Name="DesignationName" Type="varchar" MaxLength="50" />
+    <Property Name="Email" Type="varchar" MaxLength="50" />
+    <Property Name="DepartmentCode" Type="varchar" MaxLength="10" />
+    <Property Name="DepartmentName" Type="varchar" MaxLength="50" />
+    <Property Name="ShortName" Type="varchar" MaxLength="20" />
+    <Property Name="CompanyCode" Type="nvarchar(max)" />
+    <Property Name="UnitCode" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityContainer Name="PDMSModelsStoreContainer">
+    <EntitySet Name="Audit_Trail" EntityType="Self.Audit_Trail" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="MailTrack" EntityType="Self.MailTrack" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="MLConf" EntityType="Self.MLConf" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="MLMng" EntityType="Self.MLMng" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="MNConf" EntityType="Self.MNConf" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="RL" EntityType="Self.RL" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="RLConf" EntityType="Self.RLConf" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="RPTConf" EntityType="Self.RPTConf" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="RPTMng" EntityType="Self.RPTMng" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="SecMH" EntityType="Self.SecMH" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="SecSM" EntityType="Self.SecSM" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="UserLogin" EntityType="Self.UserLogin" Schema="SC" store:Type="Tables" />
+    <EntitySet Name="VW_Login" EntityType="Self.VW_Login" store:Type="Views" store:Schema="SC">
+      <DefiningQuery>SELECT 
+    [VW_Login].[EmployeeID] AS [EmployeeID], 
+    [VW_Login].[EmployeeCode] AS [EmployeeCode], 
+    [VW_Login].[EmployeeName] AS [EmployeeName], 
+    [VW_Login].[Username] AS [Username], 
+    [VW_Login].[Password] AS [Password], 
+    [VW_Login].[Status] AS [Status], 
+    [VW_Login].[DesignationCode] AS [DesignationCode], 
+    [VW_Login].[DesignationName] AS [DesignationName], 
+    [VW_Login].[Email] AS [Email], 
+    [VW_Login].[DepartmentCode] AS [DepartmentCode], 
+    [VW_Login].[DepartmentName] AS [DepartmentName], 
+    [VW_Login].[ShortName] AS [ShortName], 
+    [VW_Login].[CompanyCode] AS [CompanyCode], 
+    [VW_Login].[UnitCode] AS [UnitCode]
+    FROM [SC].[VW_Login] AS [VW_Login]</DefiningQuery>
+    </EntitySet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,348 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+@*item testing*@
+<script src="~/Areas/MicroBiology/ngCode/frmItemTesting.js"></script>
+
+<div ng-app="myApp" ng-controller="ItemTestingCtrl">
+        
+<div class="loader ng-cloak LoaderStyle" data-loading>
+    <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+</div>
+
+    <div class="form-horizontal" ng-form="frmItemTesting">
+
+        <div class="panel panel-default">
+
+            <div class="panel-header bg-aero">
+                <div class="form-group">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmItemTesting.$invalid || isDisable}" ng-disabled="frmItemTesting.$invalid || isDisable" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="ResetData()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="SearchData()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+
+                <fieldset>
+                    <legend>Project Information</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <input type="hidden" class="form-control form-white input-sm" id="SpecStpID" ng-model="uiID">
+                            <input type="hidden" class="form-control form-white input-sm" id="PreparedBy" ng-model="PreparedBy">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label required input-sm">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Double click here to select project"  ng-model="ProjectNo" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            @*<input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" disabled>*@
+                            <textarea class="form-control input-sm" id="GenericStrength" row="3" ng-model="GenericStrength" disabled></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Therapeutic class</label>
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="TherapeuticClass" ng-model="TherapeuticClass" disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Testing info</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Item Name</label>
+                        </div>
+
+                        <div class="col-md-9">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetItemList()" id="ItemName" readonly placeholder="Please Double Click Here" ng-model="ItemName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label   input-sm ">Type</label>
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="hidden" class="form-control  input-sm" id="ItemTypeCode" ng-model="ItemTypeCode" disabled >
+                            <input type="text" class="form-control  input-sm" id="ItemTypeName" ng-model="ItemTypeName" disabled >
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">QA Control No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="QAControlNo" ng-model="QAControlNo"  disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm ">Trial No</label>
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="TrialNo" ng-model="TrialNo" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Start Date </label>
+                        </div>
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev=' <i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="StartDate" ng-model="StartDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" placeholder="Calendar" readonly required />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">End Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="End" ng-model="EndDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" placeholder="Calendar" readonly />
+                            </datepicker>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm ">Result Status</label>
+                        </div>
+
+                        <div class="col-md-3" ng-class="{'has-error':frmItemTesting.ResultStatus.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="ResultStatus" ng-maxlength="20" name="ResultStatus" ng-model="ResultStatus">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm ">Result Share Date </label>
+                        </div>
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev=' <i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="ResultShareDate" ng-model="ResultShareDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" placeholder="Calendar" readonly />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="hidden" class="form-control form-white input-sm" id="TestedBy" ng-model="TestedBy">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Remarks</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmItemTesting.Remarks.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" id="Remarks" row="3" name="Remarks" ng-maxlength="500" ng-model="Remarks"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                @*Test Parameter*@
+                <fieldset>
+                    <legend>Test Parameter Details</legend>
+
+                    <div class="row" style="margin-left: -2px;">
+                        <button class="btn btn-sm btn-embossed btn-primary btn-rounded" data-toggle="modal" ng-click="ShowDataPopUp()"><i class="fa fa-plus"></i>&nbspAdd Item</button>
+                        @*<button class="btn btn-sm btn-embossed btn-primary btn-rounded" data-toggle="modal" data-target="#ParameterModal"><i class="fa fa-plus"></i>&nbspAdd Item</button>*@
+                        @*<div id="Parameter" ui-grid="gridOptionsParameter" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>*@
+                        <div id="Parameter" ui-grid="gridOptionsParameter" ui-grid-cell-selection ui-grid-cellNav class="grid" style=" height: 175px; width: 100%;" ui-grid-auto-resize></div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Document Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm ">Document Name</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmItemTesting.DocName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="DocName" name="DocName" ng-maxlength="50" ng-model="DocName">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="file" style="background-color: #e2ebef;" class="form-control form-white input-sm" id="DocFile" ng-model="DocFile">
+                        </div><div class="col-md-2">
+
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-class="{'btn-transparent': frmItemTesting.$invalid}" ng-disabled="frmItemTesting.$invalid" ng-click="UploadDocument('ItemTesting','ProjectNo')"><i class="fa fa-upload"></i>&nbspUpload</button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left: -2px;">
+
+                        <div id="gridDo" ui-grid="gridDocOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize></div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ProjectListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClosex" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProjectList" ui-grid="gridProjectListOptions" ui-grid-pagination class="grid" style=" height: 350px; width: 100%;" ui-grid-auto-resize></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ParameterModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Test Parameter Details</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true" style="margin-left: -40px;"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="row">
+                            <div class="form-horizontal" ng-form="frmParameterModal">
+                                <fieldset>
+                                    <legend>Test Parameter</legend>
+
+                                    <div class="form-group">
+                                        @*<div class="col-md-3">
+                                            <label class="control-label     input-sm">Sl No</label>
+                                        </div>*@
+
+                                        <div class="col-md-3">
+                                            <input type="hidden" class="form-control form-white input-sm" id="Slno" ng-model="SlnoModal">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                            <label class="control-label  input-sm required">Parameter Name</label>
+                                        </div>
+                                        <div class="col-md-9" ng-class="{'has-error':frmParameterModal.ParameterNameModal.$error.maxlength}">
+                                            <input type="text" class="form-control form-white input-sm" id="ParameterName" name="ParameterNameModal" ng-maxlength="250" ng-model="ParameterNameModal" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                            <label class="control-label  input-sm">Specification</label>
+                                        </div>
+                                        <div class="col-md-9" ng-class="{'has-error':frmParameterModal.SpecificationModal.$error.maxlength}">
+                                            <input type="text" class="form-control form-white input-sm" id="Specification" ng-maxlength="250" name="SpecificationModal" ng-model="SpecificationModal">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                            <label class="control-label  input-sm">Result</label>
+                                        </div>
+                                        <div class="col-md-9" ng-class="{'has-error':frmParameterModal.ResultModal.$error.maxlength}">
+                                            <input type="text" class="form-control form-white input-sm" id="Result" ng-maxlength="250" name="ResultModal" ng-model="ResultModal">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        &nbsp;
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-click="addParameter()" ng-class="{'btn-transparent': frmParameterModal.$invalid}" ng-disabled="frmParameterModal.$invalid" ng-hide="ViewPerm == 'NO'" "><i class="fa fa-plus"></i>&nbspAdd Data</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ItemListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Item List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridItemList" ui-grid="gridItemListOptions" ui-grid-pagination class="grid" style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </div>
+
+        <div class="modal fade" id="SearchModal" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="panel-content bg-light-blue">
+                        <div class="modal-header">
+                            <h2 class="panel-title">Testing List</h2>
+                            <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div id="SearchGrid" ui-grid="SearchGrid" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+ </div>

@@ -1,0 +1,133 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/Transaction/ngCode/frmRptDptCompleteActivity.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmRptDptCompleteActivity">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>Department Wise Complete Activity Details Report</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="DptCompleteActivityForReport()" ng-class="{'btn-transparent': frmRptDptCompleteActivity.$invalid}" ng-disabled="frmRptDptCompleteActivity.$invalid"><i class="fa fa-save"></i>Generate</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">Select Proposal</label>
+                    </div>
+                    <div class="col-md-7">
+                        <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProposalNo" required>
+                    </div>
+                </div>
+                @*<div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Select Proposal</label>
+                        </div>
+                        <div class="col-md-7">
+
+                            <ui-select class="form-control form-white input-sm" ng-model="frmRptDptCompleteActivity.ProjectInfo" theme="select2" required ng-change="GetProjectinfo()">
+                                <ui-select-match placeholder="Select Proposal">{{$select.selected.ProposalNo}}</ui-select-match>
+                                <ui-select-choices repeat=" employee in Employees | propsFilter: {ProposalNo: $select.search, ProjectNo: $select.search, GenericStrength: $select.search, DosageName: $select.search, TherapeuticName: $select.search}">
+                                    <div ng-bind-html="employee.ProposalNo | highlight: $select.search"></div>
+                                    <small>
+                                        Project No:  <span ng-bind-html="''+employee.ProjectNo | highlight: $select.search"></span>  &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+                                        Generic.:  <span ng-bind-html="''+employee.GenericStrength | highlight: $select.search"></span>  &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+                                        Dosage: <span ng-bind-html="''+employee.DosageName | highlight: $select.search"></span> &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;
+                                        Therapeutic: <span ng-bind-html="''+employee.TherapeuticName | highlight: $select.search"></span>
+                                    </small>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>*@
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Generic Name & Strength</label>
+                    </div>
+                    <div class="col-md-9">
+                        @*<input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" disabled required>*@
+                        <textarea class="form-control  input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Therapeutic Class</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="TherapeuticName" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Dosage Form</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="DosageName" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Company</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="CompanyName" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Company Unit</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="CompUnitName" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <div class="col-md-3">
+                        <label for="field-1" class="control-label  input-sm">Department</label>
+                    </div>
+                    <div class="col-md-3">
+                        @*<input type="text" class="form-control form-white input-sm" id="PackSize" ng-model="referencePackSizeModal" required>*@
+                        <ui-select class="form-control form-white input-sm" ng-model="frmRptDptCompleteActivity.Department" theme="select2" ng-disabled="disabled">
+                            <ui-select-match placeholder="Select a Department">{{$select.selected.DepartmentName}}</ui-select-match>
+                            <ui-select-choices repeat="departmentInfoes in DepartmentInfoes | propsFilter: {DepartmentName: $select.search}">
+                                @*<ui-select-choices repeat="packSize.PackSizeCode as packSize in PackSizes | propsFilter: {PackSizeName: $select.search}">*@
+                                <div ng-bind-html="departmentInfoes.DepartmentName | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+                <br />
+                <div class="row" style="margin-left: -2px;margin-right: -2px;">
+                    <div id="gridItemProjectMap" ui-grid="gridDptCompleteActivityOptions" ui-grid-cell-selection ui-grid-cellNav class="grid" style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns ui-grid-exporter></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="AllProjectModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="panel-title">Project List</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridAllProject" ui-grid="gridAllProjectOptions" class="grid" style="padding-left: 1%; height: 350px; width: 98.6%;" ui-grid-auto-resize></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "allowJs": true,
+    "noEmit": true,
+    "module": "system",
+    "noImplicitAny": true,
+    "removeComments": true,
+    "preserveConstEnums": true,
+    "sourceMap": true
+
+    //"compilerOptions": {
+    //  "target": "es5",
+    //  "module": "amd",
+    //  "declaration": true,
+    //  "noImplicitAny": false,
+    //  "noResolve": true,
+    //  "removeComments": true,
+    //  "noLib": false,
+    //  "emitDecoratorMetadata": true,
+    //  "experimentalDecorators": true
+  },"include": [
+  "scripts"
+], "exclude": [
+
+], "typeAcquisition": {
+  "enable": true
+} }

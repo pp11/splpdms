@@ -1,0 +1,501 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<style>
+    .number {
+        text-align: right;
+    }
+</style>
+<script src="~/Areas/TSD/ngCode/frmSendMaterialInformation.js"></script>
+
+<div ng-app="myApp" ng-controller="frmSendMaterialInformation">
+
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmSendMaterialInformation">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>Material sending information from TSD </strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmSendMaterialInformation.$invalid}" @*ng-disabled="frmSendMaterialInformation.$invalid" ng-hide="ViewPerm == 'NO'*@><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            @*<button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>*@
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetTSDSendMaterialInformationList()" ng-hide="SearchPerm == 'NO'"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-content bg-light-blue">
+            
+                <fieldset>
+                    <legend>Project Type</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">Project Type</label>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-white input-sm" ng-model="ProjectType" ng-change="onProjectTypeChange()">
+                                <option value="New Product">New Product</option>
+                                <option value="Alternative Source Development">Alternative Source Development</option>
+                                <option value="ANDA">ANDA</option>
+                                <option value="Reformulation">Reformulation</option>
+                                <option value="ROW Market">ROW Market</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3" ng-show="ProjectType === 'Others'">
+                            <input type="text" class="form-control input-sm" placeholder="Specify Project Type" ng-model="ProjectTypeName">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <!-- Searchable dropdown for proposal numbers shown only for New Product -->
+                        <div class="col-md-3" ng-show="ProjectType === 'New Product'">
+                            <label class="control-label input-sm">Product Proposal</label>
+                        </div>
+                        <div class="col-md-3" ng-show="ProjectType === 'New Product'">
+                            <select class="form-control form-white input-sm"
+                                    ng-model="ProposalNo"
+                                    ng-change="getProposalDetails()"
+                                    required>
+                                <option value="" disabled selected>Select a Proposal Number</option>
+                                <option ng-repeat="proposal in proposals"
+                                        value="{{proposal.ProposalNo}}">
+                                    {{proposal.ProposalNo}}
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Text box for product name shown for all project types except New Product -->
+                        <div class="col-md-3" ng-show="ProjectType && ProjectType !== 'New Product'">
+                            <label class="control-label input-sm">Product Name</label>
+                        </div>
+                        <div class="col-md-3" ng-show="ProjectType && ProjectType !== 'New Product'">
+                            <input type="text" class="form-control input-sm"
+                                   placeholder="Enter Product Name"
+                                   ng-model="ProductName">
+                        </div>
+                    </div>
+
+                    <!-- Add these fields to display the proposal details -->
+                    <div ng-show="proposalDetails">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label input-sm">Proposal Date</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-sm" ng-model="proposalDetails.ProposalDate" readonly>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="control-label input-sm">Generic Strength</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-sm" ng-model="proposalDetails.GenericStrength" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label input-sm">Indication</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-sm" ng-model="proposalDetails.Indication" readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label input-sm">Reference</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control input-sm" ng-model="proposalDetails.Reference" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Material Information</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required ">Material Name: </label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control form-white input-sm" ng-model="MaterialName">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required ">Item code (As per SAP)</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" ng-model="ItemCode">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Manufacturer Name</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" ng-model="ManufacturerName">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Supplier Name</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" ng-model="SupplierName">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label form-white input-sm  ">Requisition No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" ng-model="RequisitionNo">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">Requisition Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="RequisitionDate" readonly placeholder="Calendar" ng-model="RequisitionDateModal" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" required />
+                            </datepicker>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Quantity</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white  input-sm" ng-model="Quantity">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Batch No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" ng-model="BatchNo">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">local Agent</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" ng-model="LocalAgent">
+                        </div>
+                    </div>
+
+                    <!-- Procurement Type -->
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Procurement Type</label>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-white input-sm" ng-model="ProcurementType" ng-change="togglePOFields()">
+                                <option value="Paid">Paid</option>
+                                <option value="Free">Free</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- PO Fields (conditionally visible) -->
+                    <div class="form-group" ng-show="ProcurementType === 'Paid'">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">PO Number</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" ng-model="PoNumber">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">PO Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="PoDate" readonly placeholder="Calendar" ng-model="PoDateModal" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" required />
+                            </datepicker>
+                        </div>
+                    </div>
+
+                    @*</div>*@
+
+                    <!--Material Type-->
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Material Type</label>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-white input-sm" ng-model="MaterialType" ng-change="toggleMaterialTypeOther()">
+                                <option value="API">API</option>
+                                <option value="Excipient">Excipient</option>
+                                <option value="Packing Material">Packing Material</option>
+                                <option value="Foil">Foil</option>
+                                <option value="Capsule Shell">Capsule Shell</option>
+                                <option value="Analytical Resources">Analytical Resources</option>
+                                <option value="RLD">RLD</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3" ng-show="MaterialType === 'Others'">
+                            <input type="text" class="form-control form-white input-sm" placeholder="Specify Material Type" ng-model="MaterialTypeName">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Purpose of the Material</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control form-white input-sm" rows="2" ng-model="PurposeOfMaterial"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Remarks</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control form-white input-sm" rows="2" ng-model="Remarks"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+
+                @*Material Requested by: *@
+                <fieldset>
+                    <legend>Material Requested by:  </legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Material Requested By</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" placeholder="Enter Name" ng-model="MaterialRequestedBy">
+                        </div>
+                    </div>
+
+                    <!-- Plant -->
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Plant</label>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-white input-sm" ng-model="Plant">
+                                <option value="Dhaka Unit (1001)">Dhaka Unit (1001)</option>
+                                <option value="Pabna Unit (1002)">Pabna Unit (1002)</option>
+                                <option value="Herbal Unit (1010)">Herbal Unit (1010)</option>
+                                <option value="CD (1003)">CD (1003)</option>
+                                <option value="Agrovet Division (1004)">Agrovet Division (1004)</option>
+                                <option value="Cephalosporin, DU (1008)">Cephalosporin, DU (1008)</option>
+                                <option value="Cephalosporin, PU">Cephalosporin, PU</option>
+                                <option value="Dhaka Unit- FU5 (1009)">Dhaka Unit- FU5 (1009)</option>
+                                <option value="SLL (6001)">SLL (6001)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">Department</label>
+                        </div>
+                        <div class="col-md-3">
+                            <ui-select class="form-control form-white form-white input-sm"
+                                       ng-model="selectedDepartment"
+                                       theme="select2"
+                                       on-select="updateDepartment($item, $model)"
+                                       required>
+                                <ui-select-match placeholder="-- Select Department --">{{$select.selected.DepartmentName}}</ui-select-match>
+                                <ui-select-choices repeat="dept as dept in departments | propsFilter: {DepartmentName: $select.search}">
+                                    <div ng-bind-html="dept.DepartmentName | highlight: $select.search"></div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Material receiver's Information -->
+                <fieldset>
+                    <legend>Material receiver's Information:</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">Name</label>
+                        </div>
+                        <div class="col-md-3">
+                            <ui-select class="form-control form-white form-white input-sm"
+                                       ng-model="selectedEmployee"
+                                       theme="select2"
+                                       on-select="updateEmail($item, $model)"
+                                       required>
+                                <ui-select-match placeholder="-- Select Employee --">{{$select.selected.EmployeeName}}</ui-select-match>
+                                <ui-select-choices repeat="emp as emp in employees | propsFilter: {EmployeeName: $select.search}">
+                                    <div ng-bind-html="emp.EmployeeName | highlight: $select.search"></div>
+                                    <small>
+                                        <b><u>Designation :</u></b> <span ng-bind-html="''+emp.DesignationName | highlight: $select.search"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <b><u>Department : </u></b> <span ng-bind-html="''+emp.DepartmentName | highlight: $select.search"></span>&nbsp;&nbsp;&nbsp;
+                                    </small>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Mail Address</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm" ng-model="Email" disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                @*Commercial Information of the material: *@
+                <fieldset>
+                    <legend>Commercial Information of the material:  </legend>
+                    <!-- Commercial Information -->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">Annual Requirement</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control form-white input-sm" ng-model="AnnualRequirement">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">MOQ</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control form-white input-sm" ng-model="Moq">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">Price</label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="number" min="0" class="form-control form-white input-sm" ng-model="Price">
+                                </div>
+                                
+                                <div class="col-md-2">
+                                    @*<input type="text" class="form-control  input-sm" id="Currency" ng-model="Currency" required>*@
+                                    <ui-select class="form-control form-white input-sm" ng-model="frmSendMaterialInformation.Currency" theme="select2" ng-disabled="disabled">
+                                        <ui-select-match placeholder="Select a Currency">{{$select.selected.ShortName}}</ui-select-match>
+                                        <ui-select-choices repeat=" currency.CurrencyCode as currency in CurrencyInfo | propsFilter: {CurrencyName: $select.search}">
+                                            <div ng-bind-html="currency.CurrencyName + ' | ' + currency.ShortName | highlight: $select.search"></div>
+                                        </ui-select-choices>
+                                    </ui-select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">Lead Time</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control form-white input-sm" ng-model="LeadTime">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">Storage Condition</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control form-white input-sm" ng-model="StorageCondition">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">Packing Mode</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control form-white input-sm" ng-model="PackingMode">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">Site Address</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control form-white input-sm" ng-model="SiteAddress">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                @*<br />*@
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="TSDSendMaterialInfoModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="TSDSendMaterialInfoModalLabel">Search Material Information</h2>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group row">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label for="startDate">Start Date</label>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <datepicker date-format="dd/MM/yyyy" date-week-start-day="0"
+                                                    button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                                    button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                            <input id="StartRequisitionDate" readonly placeholder="Calendar"
+                                                   ng-model="startDate" type="text"
+                                                   class="angular-datepicker-input form-white input-sm form-control clickable"
+                                                   required />
+                                        </datepicker>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label for="endDate">End Date</label>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <datepicker date-format="dd/MM/yyyy" date-week-start-day="0"
+                                                    button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                                    button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                            <input id="EndRequisitionDate" readonly placeholder="Calendar"
+                                                   ng-model="endDate" type="text"
+                                                   class="angular-datepicker-input form-white input-sm form-control clickable"
+                                                   required />
+                                        </datepicker>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-12 text-center" style="margin-top: 20px;">
+                                <button type="button" class="btn btn-primary" ng-click="GetTSDSendMaterialInformationList()">Search</button>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div id="gridTSDSendMaterialInfo"
+                                 ui-grid-exporter
+                                 ui-grid="gridTSDSendMaterialInfoOptions"
+                                 class="grid"
+                                 ui-grid-pagination
+                                 style="height: 350px; width: 100%;"
+                                 ui-grid-auto-resize
+                                 ui-grid-resize-columns>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+    </div>
+</div>

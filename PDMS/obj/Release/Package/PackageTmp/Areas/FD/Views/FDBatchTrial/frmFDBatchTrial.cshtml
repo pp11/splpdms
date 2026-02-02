@@ -1,0 +1,236 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<style>
+    .number {
+        text-align: right;
+    }
+
+    input[type="checkbox"] {
+        height: 1.2em;
+        width: 1.2em;
+        vertical-align: middle;
+        margin: 0 0.4em 0.4em 0;
+        border: 1px solid #319db5;
+        /*background: -webkit-linear-gradient(#FCFCFC, #DADADA);
+        -webkit-appearance: inherit;
+        -webkit-transition: box-shadow 200ms;*/
+        /*box-shadow: inset 1px 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.1);*/
+    }
+</style>
+<script src="~/Areas/FD/ngCode/frmFDBatchTrial.js"></script>
+
+<div ng-app="myApp" ng-controller="FDBatchTrialCtrl">
+
+<div class="loader ng-cloak LoaderStyle" data-loading>
+    <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+</div>
+
+<div class="form-horizontal" ng-form="frmFDBatchTrial">
+
+    <div class="panel panel-default">
+        <div class="panel-header bg-aero">
+            <div class="form-group  ">
+                <div class="col-md-5">
+                    <h2 class="panel-title">
+                        <strong>{{FormTitle}}</strong>
+                        <strong hidden>{{MenuName}}</strong>
+                    </h2>
+                </div>
+                <div class="col-md-7">
+                    <div class="text-right  m-t-10">
+                        <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmFDBatchTrial.$invalid}" ng-disabled="frmFDBatchTrial.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                        <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                        <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetFDBatchTrialList()" ng-hide="SearchPerm == 'NO'"><i class="fa fa-search"></i>&nbspSearch</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-content bg-light-blue">
+
+            <fieldset>
+                <legend>Project Information</legend>
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Project No</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                        <input type="hidden" ng-model="uiID" disabled>
+                    </div>
+                    <div class="col-md-2">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Status</label>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control form-white input-sm" ng-model="Status" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-2" style="padding-right: 0px;">
+                        <label class="control-label input-sm">Generic Name & Strength</label>
+                    </div>
+                    <div class="col-md-10">
+                        <textarea class="form-control input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label input-sm">Dosage Form</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" id="DosageName" ng-model="DosageName" disabled>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Prototype Formula Optimization Batch Info</legend>
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label input-sm ">Trial No</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" readonly placeholder="Auto Generated" ng-model="uiCode">
+                        <input type="hidden" ng-model="uiID" disabled>
+                    </div>
+                    <div class="col-md-1" style="margin: 0px; padding: 0px;">
+                        <label class="control-label input-sm required">Batch No</label>
+                    </div>
+                    <div class="col-md-1" style="margin: 0px; padding: 0px;" ng-class="{'has-error':frmFDBatchTrial.BatchNo.$error.maxlength}">
+                        <input type="text" class="form-control form-white input-sm " name="BatchNo" ng-maxlength="50" ng-model="BatchNo" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Batch Size</label>
+                    </div>
+                    <div class="col-md-3" ng-class="{'has-error':frmFDBatchTrial.BatchSize.$error.maxlength}">
+                        <input type="text" class="form-control form-white input-sm " name="BatchSize" ng-maxlength="20" ng-model="BatchSize" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label  input-sm  required">Start Date</label>
+                    </div>
+                    <div class="col-md-3">
+
+                        <datepicker date-format="dd/MM/yyyy"
+                                    date-week-start-day="0"
+                                    button-prev='
+                            <i class="fa fa-arrow-circle-left"></i>'
+                                    button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                            <input ng-model="StartDate" type="text" placeholder="Calendar" class="angular-datepicker-input form-white input-sm form-control clickable" required readonly/>
+                        </datepicker>
+                    </div>
+                    <div class="col-md-2">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="control-label  input-sm required ">End Date</label>
+                    </div>
+                    <div class="col-md-3">
+
+                        <datepicker date-format="dd/MM/yyyy"
+                                    date-week-start-day="0"
+                                    button-prev='
+                            <i class="fa fa-arrow-circle-left"></i>'
+                                    button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                            <input ng-model="EndDate" type="text" placeholder="Calendar" class="angular-datepicker-input form-white input-sm form-control clickable" required readonly/>
+                        </datepicker>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label input-sm ">Description</label>
+                    </div>
+                    <div class="col-md-10" ng-class="{'has-error':frmFDBatchTrial.TrialDescription.$error.maxlength}">
+                        <textarea type="text" class="form-control form-white input-sm" cols="1" name="TrialDescription" ng-maxlength="500" ng-model="TrialDescription"></textarea>
+                    </div>
+                </div>
+                <div class="form-group " ng-class="{'has-error':testTypeHasError}" style="margin-top: 5px; margin-bottom: 5px" ;>
+                    <div class="col-md-3">
+                    </div>
+                    <div class="col-md-3 checkbox">
+                        <label for="PhysicalTestStatus">
+                            <input type="checkbox" ng-model="PhysicalTestStatus" id="PhysicalTestStatus" ng-true-value="YES" ng-false-value="NO" ng-change="TestTypeValidation()"> Physical Test
+                        </label>
+                    </div>
+
+                    <div class="col-md-3 checkbox">
+                        <label for="ChemicalTestStatus">
+                            <input type="checkbox" ng-model="ChemicalTestStatus" id="ChemicalTestStatus" ng-true-value="YES" ng-false-value="NO" ng-change="TestTypeValidation()"> Chemical Test
+                        </label>
+                    </div>
+
+                    <div class="col-md-2 checkbox">
+                        <label for="MicrobiologicalTestStatus">
+                            <input type="checkbox" ng-model="MicrobiologicalTestStatus" id="MicrobiologicalTestStatus" ng-true-value="YES" ng-false-value="NO" ng-change="TestTypeValidation()"> Microbiological Test
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Document Information</legend>
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label  input-sm ">Document Name</label>
+                    </div>
+                    <div class="col-md-4" ng-class="{'has-error':frmFDBatchTrial.DocName.$error.maxlength}">
+                        <input type="text" class="form-control form-white input-sm" name="DocName" ng-maxlength="50" id="DocName" ng-model="DocName">
+                    </div>
+                    <div class="col-md-4">
+                        <input type="file" style="background-color: #e2ebef;" class="form-control form-white input-sm" id="DocFile" ng-model="DocFile">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-class="{'btn-transparent': frmFDBatchTrial.DocName.$error.maxlength}" ng-disabled="frmFDBatchTrial.DocName.$error.maxlength" ng-click="UploadDocument('FDBatchTrial','ProjectNo')"><i class="fa fa-upload"></i>&nbspUpload</button>
+                    </div>
+                </div>
+                <div class="row" style="margin-left: -2px;">
+                    <div id="gridDoc" ui-grid="gridDocOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                </div>
+            </fieldset>
+            @*<br />*@
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="AllProjectModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title"> Project Information</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridAllProject" ui-grid="gridAllProjectOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="FDBatchTrialModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title"> Requisition Information</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridFDBatchTrial" ui-grid="gridFDBatchTrialOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

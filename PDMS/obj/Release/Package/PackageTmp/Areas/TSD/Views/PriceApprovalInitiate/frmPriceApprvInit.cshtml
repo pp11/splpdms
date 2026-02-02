@@ -1,0 +1,245 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .number {
+        text-align: right;
+    }
+</style>
+<script src="~/Areas/TSD/ngCode/frmPriceApprvInit.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+
+<div class="loader ng-cloak LoaderStyle" data-loading>
+    <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+</div>
+
+<div class="form-horizontal" ng-form="frmPriceApprvInit">
+
+    <div class="panel panel-default">
+        <div class="panel-header bg-aero">
+            <div class="form-group  ">
+                <div class="col-md-5">
+                    <h2 class="panel-title">
+                        <strong>{{FormTitle}}</strong>
+                        <strong hidden>{{MenuName}}</strong>
+                    </h2>
+                </div>
+                <div class="col-md-7">
+                    <div class="text-right  m-t-10">
+                        <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmPriceApprvInit.$invalid || isDisable}" ng-disabled="frmPriceApprvInit.$invalid || isDisable" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                        <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                        <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetPriceList()" ng-hide="SearchPerm == 'NO'"><i class="fa fa-search"></i>&nbspSearch</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-content bg-light-blue">
+            <fieldset>
+                <legend>Project Information</legend>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label input-sm required">Project No</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                        <input type="hidden" ng-model="uiID" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label input-sm">Dosage Form</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" id="DosageName" ng-model="DosageName" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label input-sm">Generic Name & Strength</label>
+                    </div>
+                    <div class="col-md-9">
+                        <textarea class="form-control input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled></textarea>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>PR Information</legend>
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm required">Requisition No</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control form-white input-sm clickable" id="RequisitionNo" readonly ng-model="RequisitionNo" placeholder="Please Double Click Here" ng-dblclick="GetRequisitionList()" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">Requisition Date</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" id="RequisitionDate" ng-model="RequisitionDate" disabled>
+                        <input type="hidden" ng-model="uiID"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm"> Finalize No</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="FinalizeNo" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">Finalize Date</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" id="FinalizeDate" ng-model="FinalizeDate" disabled>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">Item Details </label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control input-sm " ng-model="ItemName" disabled>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">Item Type </label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control  input-sm " ng-model="ItemTypeName" disabled>
+                        <input type="hidden" ng-model="ItemTypeCode">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">Specification</label>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control  input-sm" ng-model="Specification" disabled>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm ">Quantity</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control input-sm" ng-model="Qty" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">MOQ</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control input-sm" ng-model="MOQ" disabled>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm ">Unit of Measure</label>
+                    </div>
+                    <div class="col-md-3">
+
+                        <input type="text" class="form-control  input-sm" ng-model="UnitMeasure" disabled required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  required">Price</label>
+                    </div>
+                    <div class="col-md-3" ng-class="{'has-error':frmPriceApprvInit.UnitPrice.$error.pattern}">
+                        <input type="text" class="form-control form-white input-sm number" ng-pattern={{NumberPattern}} name="UnitPrice" ng-model="UnitPrice" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Remarks</label>
+                    </div>
+
+                    <div class="col-md-3" ng-class="{'has-error':frmPriceApprvInit.Remarks.$error.maxlength}">
+                        @*<input type="text" class="form-control form-white input-sm" ng-model="RemarksModal" required>*@
+                        <textarea class="form-control form-white input-sm " rows="1" name="Remarks" ng-maxlength="500" ng-model="Remarks" ></textarea>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Currency</label>
+                    </div>
+                    <div class="col-md-3">
+                        @*<input type="text" class="form-control  input-sm" id="Currency" ng-model="Currency" required>*@
+                        <ui-select class="form-control form-white input-sm" ng-model="frmPriceApprvInit.Currency" theme="select2" ng-disabled="disabled">
+                            <ui-select-match placeholder="Select a Currency">{{$select.selected.CurrencyName}}</ui-select-match>
+                            <ui-select-choices repeat=" currency.CurrencyCode as currency in CurrencyInfo | propsFilter: {CurrencyName: $select.search}">
+                                <div ng-bind-html="currency.CurrencyName | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+            </fieldset>
+
+            @*<fieldset>
+                        <legend>Quotation Invitation & Received Information</legend>
+                        <div class="row" style="margin-left: -2px;margin-right: -2px;">
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" data-toggle="modal" data-target="#QuotationDtlInfoModal"><i class="fa fa-plus"></i>&nbspAdd Item</button>
+                            <div id="gridQuotationDtlInfo" ui-grid="gridQuotationDtlInfoOptions" class="grid" style=" height: 175px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </fieldset>*@
+            <br/>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="ProjectListModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title">Project Information</h2>
+                    <button type="button" id="modalClosex" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridProposalList" ui-grid="gridProposalListOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="RequisitionInfoModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title"> Requisition Information</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridRequisitionInfo" ui-grid="gridRequisitionInfoOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="PriceListModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title">Price Information</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridPriceInfo" ui-grid="gridPriceInfoOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

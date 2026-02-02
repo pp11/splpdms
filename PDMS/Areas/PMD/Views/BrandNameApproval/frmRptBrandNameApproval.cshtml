@@ -1,0 +1,37 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Areas/PMD/ngCode/frmRptBrandNameApproval.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmRptBrandNameApproval">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>Brand Name Approval Report</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            @*<button class="btn btn-embossed btn-primary btn-rounded" ng-click="EmpProjectMapDetails()" ng-class="{'btn-transparent': frmRptAnnexureApprovalSts.$invalid}" ng-disabled="frmRptAnnexureApprovalSts.$invalid"><i class="fa fa-save"></i>Generate</button>
+                                <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <br />
+                <div class="row" style="margin-left: -2px;margin-right: -2px;">
+                    <div id="gridEmpProjectMap" ui-grid="gridEmpProjectMapOptions" ui-grid-cell-selection ui-grid-cellNav class="grid" style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns ui-grid-exporter></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

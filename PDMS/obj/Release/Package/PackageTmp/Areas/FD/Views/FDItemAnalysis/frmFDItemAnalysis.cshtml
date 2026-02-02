@@ -1,0 +1,224 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/FD/ngCode/frmFDItemAnalysis.js"></script>
+
+<div ng-app="myApp" ng-controller="FDItemAnalysisCtrl">
+
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmFDItemAnalysis">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmFDItemAnalysis.$invalid}" ng-disabled="frmFDItemAnalysis.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-click="GetFDItemAnalysisList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>Project Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required ">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+
+                            <input type="hidden" class="form-control  input-sm" id="FDItemAnalysisID" ng-model="FDItemAnalysisID">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Generic & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength"  disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm pull-right ">Therapeutic class</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="TherapeuticClass" ng-model="TherapeuticClass" disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Item Analysis Info</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Type</label>
+                        </div>
+                        <div class="col-md-3">
+                            @*<input type="text" class="form-control input-sm" id="ItemType" placeholder="Auto Generated" ng-model="ItemType" disabled>*@
+                            <ui-select class="form-control form-white input-sm" ng-model="frmFDItemAnalysis.ItemType" ng-change="GetItemDetailsInfo()" theme="select2" ng-disabled="disabled" required>
+                                <ui-select-match placeholder="Select a Item">{{$select.selected.ItemTypeName}}</ui-select-match>
+
+                                <ui-select-choices repeat="  itemType in ItemType | propsFilter: {ItemTypeName: $select.search}">
+                                    <div ng-bind-html="itemType.ItemTypeName | highlight: $select.search"></div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Item Details</label>
+                        </div>
+                        <div class="col-md-9">
+                            @*<input type="text" class="form-control form-white input-sm" id="ItemDetails" ng-model="ItemDetails" required>*@
+                            <ui-select class="form-control form-white input-sm" ng-model="frmFDItemAnalysis.ItemDetails" theme="select2" ng-disabled="disabled" required>
+                                <ui-select-match placeholder="Select a Item Detail">{{$select.selected.ItemDetails}}</ui-select-match>
+                                <ui-select-choices repeat=" TSDProjectWiseVendorInfo in TSDProjectWiseVendorInfoes | propsFilter: {ItemDetails: $select.search}">
+                                    <div ng-bind-html="TSDProjectWiseVendorInfo.ItemDetails | highlight: $select.search"></div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label  input-sm required ">Start Time</label>
+                        </div>
+                        @*<input type="text" class="form-control form-white input-sm" id="StartTimeModal" ng-model="StartTimeModal" disabled required>*@
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="StartDate" readonly placeholder="Calendar" ng-model="StartTimeModal" type="text" class="angular-datepicker-input form-white input-sm form-control  clickable" required />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label  pull-right input-sm ">End Time</label>
+                        </div>
+                        @*<input type="text" class="form-control form-white input-sm" id="EndTimeModal" ng-model="EndTimeModal" disabled required>*@
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="EndTimeModal" readonly placeholder="Calendar" ng-model="EndTimeModal" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" />
+                            </datepicker>
+                        </div>
+                    </div>
+
+                    @*<div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm  ">Analysis By</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control  input-sm" id="AnalysisBy" ng-model="AnalysisBy" disabled>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm">Designation</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control  input-sm" id="DesignationCode" ng-model="DesignationCode" disabled>
+                            </div>
+                        </div>*@
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Remarks </label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmFDItemAnalysis.Remarks.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="2" id="Remarks" name="Remarks" ng-model="Remarks" placeholder="Remarks" ng-maxlength="500"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Document Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm ">Document Name</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmFDItemAnalysis.DocName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="DocName" ng-model="DocName" name="DocName" ng-maxlength="50">
+                            @* <input type="hidden" id="DocTrackNo" ng-model="DocTrackNo" >*@
+                        </div>
+                        <div class="col-md-4">
+                            <input type="file" style="background-color: #e2ebef;" class="form-control form-white input-sm" id="DocFile" ng-model="DocFile">
+                        </div>
+                        <div class="col-md-2">
+                            @*<input type="button" class="btn btn-sm btn-embossed btn-success btn-rounded " value="Upload" ng-class="{'btn-transparent': frmMFRDosageFormAnalysis.$invalid}" ng-disabled="frmMFRDosageFormAnalysis.$invalid" ng-click="UploadDocument('MFRDosageFormAnalysis','ProposalNo')">*@
+                            @*<button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-class="{'btn-transparent': frmTSDProjectWiseVendorInformation.$invalid}" ng-disabled="frmTSDProjectWiseVendorInformation.$invalid" ng-click="UploadDocument('TSDProjectWiseVendorInformation','ProposalNo')"><i class="fa fa-upload"></i>&nbspUpload</button>*@
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-click="UploadDocument('FDItemAnalysis','ProjectNo')"><i class="fa fa-upload"></i>&nbspUpload</button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left: -2px;">
+                        @*<div id="gridDocuments" ui-grid="gridDocumentOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-row-edit ui-grid-edit class="grid" style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>*@
+                        <div id="gridDo" ui-grid="gridDocOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllProjectModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridAllProject" ui-grid="gridAllProjectOptions" ui-grid-pagination class="grid" style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="FDItemAnalysisModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Item Analysis Details</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridFDItemAnalysisModal" ui-grid="gridFDItemAnalysisOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

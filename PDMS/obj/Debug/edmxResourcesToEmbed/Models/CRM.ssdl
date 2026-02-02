@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="CRM_PRODModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="MenuItems">
+    <Key>
+      <PropertyRef Name="MenuID" />
+    </Key>
+    <Property Name="MenuID" Type="int" Nullable="false" />
+    <Property Name="Caption" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="MenuLevel" Type="int" Nullable="false" />
+    <Property Name="ItemOrder" Type="int" Nullable="false" />
+    <Property Name="ParentID" Type="int" />
+    <Property Name="ScreenCode" Type="char" MaxLength="5" />
+    <Property Name="Description" Type="nvarchar" MaxLength="500" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="IsDelete" Type="bit" Nullable="false" />
+    <Property Name="HasChild" Type="bit" Nullable="false" />
+    <Property Name="SetOn" Type="datetime" Nullable="false" />
+    <Property Name="SetBy" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityContainer Name="CRM_PRODModelStoreContainer">
+    <EntitySet Name="MenuItems" EntityType="Self.MenuItems" Schema="Security" store:Type="Tables" />
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,354 @@
+﻿@{
+    /**/
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .grey .ui-grid-cell-contents {
+        background-color: #91e085;
+    }
+
+    .form-horizontal .ui-grid, .ui-grid-viewport {
+        height: auto !important;
+    }
+
+    .modal-body .row .ui-grid {
+        height: 350px !important;
+    }
+
+    .modal-body .row .ui-grid-viewport {
+        height: 350px !important;
+    }
+
+    .form-control.input-sm {
+        border: #000000 solid 1px;
+        color: black;
+    }
+
+    fieldset {
+        border: 1px solid #000000;
+    }
+
+    .form-horizontal .ui-grid-filter-container {
+        display: none;
+    }
+
+    .form-horizontal .ui-grid-header-cell {
+        height: auto;
+    }
+
+    .form-horizontal .ui-grid-row:nth-child(odd) .ui-grid-cell {
+        background-color: #ffffff;
+    }
+
+    .form-horizontal .ui-grid-row:nth-child(even) .ui-grid-cell {
+        background-color: #ffffff;
+    }
+
+    .form-horizontal .ui-grid-cell {
+        color: black;
+        border: 1px solid;
+        border-color: #0c0c0c;
+    }
+    /*.ui-grid-cell-contents {
+        color: black;
+    }*/
+    .form-horizontal .ui-grid-top-panel {
+        border: 1px solid;
+        border-color: #0c0c0c;
+        background: white;
+    }
+    .form-horizontal .grid .ui-grid-header-cell .ui-grid-cell-contents {
+        background-color: #ffffff00;
+        color: #000000;
+    }.form-horizontal .ui-grid-header-cell .sortable {
+         border-right: 1px solid;
+         border-color: #0c0c0c;
+     }
+
+    .form-control.input-sm {
+        font-size: 14px !important;
+    }
+    .form-horizontal .control-label {
+        color: #000000;
+        text-align: left;
+        top: 10px;
+        font-weight: bold;
+        font-size: 15px;
+    }
+    legend {
+        font-size: 17px;
+        color: #000000;
+    }
+</style>
+<script src="~/Areas/PMD/ngCode/frmMFRRptHTML.js"></script>
+
+<div ng-app="myApp" ng-controller="MFRRptHTMLCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmMFRRptHTML">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>MFR Report</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                            <div id="divHidden"></div>
+                        </h2>
+                    </div>
+
+                    <div class="col-md-7" id="buttonID">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="printDiv()" ng-class="{'btn-transparent': frmMFRRptHTML.$invalid}" ng-disabled="frmMFRRptHTML.$invalid"><i class="fa fa-print"></i>Print</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            @*<button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetMFRRptHTMLList()"><i class="fa fa-search"></i>&nbspSearch</button>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-content bg-light-blue" style="background-color: white; font-weight: bold; font-size: 15px;">
+                <div id="PrintID1">
+                    <div class="form-group" id="PrintIDHeader" style="display: none">
+                        <div class="col-md-5">
+                        </div>
+                        <div class="col-md-4">
+                            <h2 class="panel-title">
+                                <strong style="color: #000000">MFR Report</strong>
+                            </h2>
+                        </div>
+                        <div class="col-md-3">
+                        </div>
+                    </div>
+                    <fieldset>
+                        <legend>Project Information</legend>
+                        <div class="form-group">
+
+                            <div class="col-md-3">
+                                <label class="control-label input-sm">Proposal No</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProposalInfo()" id="ProposalNo" readonly placeholder="Please Double Click Here" value="{{ProposalNo}}" ng-model="ProposalNo" required>
+                                <input type="hidden" ng-model="uiID" />
+                                <input type="hidden" ng-model="uiCode" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label input-sm">Proposal Date</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control form-white input-sm" id="ProposalDate" value="{{ProposalDate}}" ng-model="ProposalDate" readonly>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <div class="col-md-3">
+                                <label class="control-label input-sm">MFR No</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control form-white input-sm" id="MfrNo" readonly value="{{MfrNo}}" ng-model="MfrNo">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label input-sm">MFR Date</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control form-white input-sm" id="MfrDate" value="{{MfrDate}}" ng-model="MfrDate" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm">Generic Name & Strength</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control  form-white input-sm" id="GenericStrength" ng-model="GenericStrength" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm  ">Dosage Form</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control  form-white input-sm" id="DosageName" ng-model="DosageName" readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm ">Status</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control  form-white input-sm" id="Status" ng-model="Status" readonly>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <br />
+                    <fieldset>
+                        <legend>Available Dosage form & Strength in World Market</legend>
+                        <div class="row" style="margin-left: -2px;">
+                           <div id="gridAvailableDosage" ui-grid="gridAvailableDosageOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </fieldset>
+                    <br />
+                    <fieldset>
+                        <legend>Dosage Forms / Strengths Strategy</legend>
+                        <div class="row" style="margin-left: -2px;">
+                            <div id="gridDosageStrategy" ui-grid="gridDosageStrategyOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%; overflow: hidden;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </fieldset>
+                    <br />
+
+                    <fieldset>
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label  input-sm">Impact on Existing Product</label>
+                            </div>
+                            <div class="col-md-10" ng-class="{'has-error':frmMFRRptHTML.ImpactOnExistingProduct.$error.maxlength}">
+                                <textarea type="text" class="form-control form-white input-sm" rows="3" id="ImpactOnExistingProduct" name="ImpactOnExistingProduct" ng-model="ImpactOnExistingProduct"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label  input-sm">Clinical Advantage</label>
+                            </div>
+                            <div class="col-md-10" ng-class="{'has-error':frmMFRRptHTML.ClinicalAdvantage.$error.maxlength}">
+                                <textarea type="text" class="form-control form-white input-sm" rows="3" id="ClinicalAdvantage" name="ClinicalAdvantage" ng-model="ClinicalAdvantage"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+                            <div class="col-md-2">
+                                <label class="control-label  input-sm">Comments</label>
+                            </div>
+                            <div class="col-md-10" ng-class="{'has-error':frmMFRRptHTML.PreparedByComments.$error.maxlength}">
+                                <textarea type="text" class="form-control form-white input-sm" rows="5" id="PreparedByComments" name="PreparedByComments" ng-model="PreparedByComments"></textarea>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <br />
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Remarks</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmMFRRptHTML.Remarks.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="Remarks" name="Remarks" ng-model="Remarks" readonly="">
+                        </div>
+                    </div>
+                    <br />
+                </div>
+                <div id="PrintID2">
+                    <fieldset>
+                        <legend>Market Analysis </legend>
+                        <div class="form-group" style="border: #000000 solid 1px;margin-right: 15px;margin-left: 15px; padding: 12px 0px 0px 0px;">
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm    ">Data Source</label>
+                            </div>
+                            <div class="col-md-3" ng-class="{'has-error':frmMFRMarketAnalysis.DataSource.$error.maxlength}">
+                                <input type="text" class="form-control form-white input-sm" id="DataSource" name="DataSource" ng-model="DataSource">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm    ">Periods</label>
+                            </div>
+                            <div class="col-md-3" ng-class="{'has-error':frmMFRMarketAnalysis.Periods.$error.maxlength}">
+                                <input type="text" class="form-control form-white input-sm" id="Periods" name="Periods" ng-model="Periods">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row" style="margin-left: -2px;">
+                            <div id="gridMfrMarketAnalysisDtl" ui-grid="gridMfrMarketAnalysisDtlOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </fieldset>
+                    <br />
+                    <fieldset>
+                        <legend>Competitive Market Situation : Direct Competitor</legend>
+                        <div class="row" style="margin-left: -2px;">
+                            <div id="gridMfrDirectCompititorDtl" ui-grid="gridMfrDirectCompititorDtlOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </fieldset>
+                    <br />
+                    <fieldset>
+                        <legend>Competitor Market Situation : Indirect Competitor</legend>
+                        <div class="row" style="margin-left: -2px;">
+                            <div id="gridMfrIndirectCompititorDtl" ui-grid="gridMfrIndirectCompititorDtlOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style=" height: 150px;width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </fieldset>
+                    <br />
+                    <fieldset>
+                        <legend>Price of Leading Brands</legend>
+                        <div class="row" style="margin-left: -2px;">
+
+                            <div id="gridMfrLeadingBrandPriceDtl" ui-grid="gridMfrLeadingBrandPriceDtlOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style=" height: 150px;width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </fieldset>
+                    <br />
+                   
+                    <fieldset style="color: black; font-size: 12px;">
+                        <div class="form-group">
+
+                            <div class="col-md-12">
+                                <table class="table">
+                                    <th>Initiator</th>
+                                    <th>PMD Approval</th>
+                                    <th>SBU Head Approval</th>
+                                    <th>Marketing Approval</th>
+                                    <th>Director Approval</th>
+                                    <tr>
+                                        <td></td>
+                                        <td>{{PmdApprovalStatus}}</td>
+                                        <td>{{SBHApprovalStatus}}</td>
+                                        <td>{{MartketingApprovalStatus}}</td>
+                                        <td>{{HoMApprovalStatus}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{{PreparedBy}}</td>
+                                        <td>{{PmdApprovedBy}}</td>
+                                        <td>{{SBHApprovedBy}}</td>
+                                        <td>{{MarketingApprovedBy}}</td>
+                                        <td>{{HoMApprovedBy}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width:16%">{{PreparedDate}}</td>
+                                        <td style="width:22%">{{PmdApprovedDate}}</td>
+                                        <td style="width:22%">{{SBHApprovedDate}}</td>
+                                        <td style="width:21%">{{MarketingApprovedDate}}</td>
+                                        <td style="width:21%">{{HoMApporvedDate}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>{{PmdComments}}</td>
+                                        <td>{{SBHComments}}</td>
+                                        <td>{{MarketingComments}}</td>
+                                        <td>{{HoMComments}}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="AllProposalModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Proposal List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridAllProposal" ui-grid="gridAllProposalOptions" ui-grid-pagination class="grid" style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    $('.input-sm').attr('readonly', true);
+</script>

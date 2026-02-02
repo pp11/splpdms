@@ -1,0 +1,143 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Areas/PMD/ngCode/frmSecondaryPackagingApproval.js"></script>
+
+<div ng-app="myApp" ng-controller="SecondaryPackagingApprovalCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmSecondaryPackagingApproval">
+        <div ng-init="frmSecondaryPackagingApproval.Department='@ViewData["Department"]'"></div>
+
+        <div class="panel panel-default">
+
+            <div class="panel-header bg-aero">
+                <div class="form-group">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmSecondaryPackagingApproval.$invalid}" ng-disabled="frmSecondaryPackagingApproval.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="ResetData()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="SearchData()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+
+                <fieldset>
+                    <legend>Project Information</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <input type="hidden" class="form-control form-white input-sm" id="SecondaryPkgApprovalDtlID" ng-model="uiID">
+                            <input type="hidden" class="form-control form-white input-sm" id="SecondaryPackagingID" ng-model="SecondaryPackagingID">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label required input-sm">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Double click here to select project" ng-model="ProjectNo" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control input-sm" id="GenericStrength" row="3" ng-model="GenericStrength" disabled></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Approval Information</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm"> Approval Status</label>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-white input-sm" id="CheckStatus" ng-model="ApprovalStatus" required ng-init="ApprovalStatus='Approved'">
+                                <option value="Approved">Approved</option>
+                                <option value="NotApproved">Not Approved</option>
+                                <option value="OnHold">On Hold</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Approved Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="ApprovalDate" ng-model="ApprovalDate" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm ">Comments</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmSecondaryPackagingApproval.Comments.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" id="Comments" row="3" ng-model="Comments" name="Comments" ng-maxlength="250"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        <div class="modal fade" id="ProjectListModal" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="panel-content bg-light-blue">
+                        <div class="modal-header">
+                            <h2 class="panel-title">Project List</h2>
+                            <button type="button" id="modalClosex" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div id="gridProjectList" ui-grid="gridProjectListOptions" class="grid" style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="SearchModal" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="panel-content bg-light-blue">
+                        <div class="modal-header">
+                            <h2 class="panel-title">Secondary Packaging Approval List</h2>
+                            <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div id="SearchGrid" ui-grid="SearchGrid" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

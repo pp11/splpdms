@@ -1,0 +1,190 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<script src="~/Areas/ADL_RM/ngCode/frmAdlRMGapAnalysis.js"></script>
+<script src="~/Areas/ADL_RM/ngCode/frmAdlRMGapAnalysis.js"></script>
+
+<div ng-app="myApp" ng-controller="AdlRMGapAnalysisCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmAdlRMGapAnalysis">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmAdlRMGapAnalysis.$invalid}" ng-disabled="frmAdlRMGapAnalysis.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-click="GetAdlRMGapAnalysisList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>General Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required ">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+
+                            <input type="hidden" class="form-control  input-sm" id="AdlGapAnalysisID" ng-model="AdlGapAnalysisID">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Generic & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength"  disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm" required disabled>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm ">Therapeutic class</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="TherapeuticClass" ng-model="TherapeuticClass" required disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Gap Analysis Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label  input-sm required ">Start Time</label>
+                        </div>
+                        @*<input type="text" class="form-control form-white input-sm" id="StartTimeModal" ng-model="StartTimeModal" disabled required>*@
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="StartDate" readonly placeholder="Calendar" ng-model="StartTimeModal" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" required />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label  input-sm ">End Time</label>
+                        </div>
+                        @*<input type="text" class="form-control form-white input-sm" id="EndTimeModal" ng-model="EndTimeModal" disabled required>*@
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="EndTimeModal" readonly placeholder="Calendar" ng-model="EndTimeModal" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" />
+                            </datepicker>
+                        </div>
+                    </div>
+
+                    @*<div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm  ">Analysis By</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control  input-sm" id="AnalysisBy" ng-model="AnalysisBy" disabled>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="control-label  input-sm">Designation</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control  input-sm" id="DesignationCode" ng-model="DesignationCode" disabled>
+                            </div>
+                        </div>*@
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Remarks </label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmAdlRMGapAnalysis.Remarks.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="2" id="Remarks" name="Remarks" ng-maxlength="500" ng-model="Remarks" placeholder="Remarks"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Document Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm ">Document Name</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmAdlRMGapAnalysis.DocName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="DocName" name="DocName" ng-maxlength="50" ng-model="DocName">
+                            @* <input type="hidden" id="DocTrackNo" ng-model="DocTrackNo" >*@
+                        </div>
+                        <div class="col-md-4">
+                            <input type="file" style="background-color: #e2ebef;" class="form-control form-white input-sm" id="DocFile" ng-model="DocFile">
+                        </div><div class="col-md-2">
+                            @*<input type="button" class="btn btn-sm btn-embossed btn-success btn-rounded " value="Upload" ng-class="{'btn-transparent': frmMFRDosageFormAnalysis.$invalid}" ng-disabled="frmMFRDosageFormAnalysis.$invalid" ng-click="UploadDocument('MFRDosageFormAnalysis','ProposalNo')">*@
+                            @*<button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-class="{'btn-transparent': frmTSDProjectWiseVendorInformation.$invalid}" ng-disabled="frmTSDProjectWiseVendorInformation.$invalid" ng-click="UploadDocument('TSDProjectWiseVendorInformation','ProposalNo')"><i class="fa fa-upload"></i>&nbspUpload</button>*@
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-click="UploadDocument('AdlRMGapAnalysis','ProjectNo')"><i class="fa fa-upload"></i>&nbspUpload</button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left: -2px;">
+                        @*<div id="gridDocuments" ui-grid="gridDocumentOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-row-edit ui-grid-edit class="grid" style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>*@
+                        <div id="gridDo" ui-grid="gridDocOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllProjectModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridAllProject" ui-grid="gridAllProjectOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AdlRMGapAnalysisModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Gap Analysis List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridAdlRMGapAnalysis" ui-grid="gridAdlRMGapAnalysisOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

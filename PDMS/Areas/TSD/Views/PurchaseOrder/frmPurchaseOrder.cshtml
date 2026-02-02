@@ -1,0 +1,443 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<style>
+    .number {
+        text-align: right;
+    }
+</style>
+<script src="~/Areas/TSD/ngCode/frmPurchaseOrder.js"></script>
+
+<div ng-app="myApp" ng-controller="PurchaseOrderCtrl">
+
+<div class="loader ng-cloak LoaderStyle" data-loading>
+    <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+</div>
+
+<div class="form-horizontal" ng-form="frmPurchaseOrder">
+
+<div class="panel panel-default">
+<div class="panel-header bg-aero">
+    <div class="form-group  ">
+        <div class="col-md-5">
+            <h2 class="panel-title">
+                <strong>{{FormTitle}}</strong>
+                <strong hidden>{{MenuName}}</strong>
+            </h2>
+        </div>
+        <div class="col-md-7">
+            <div class="text-right  m-t-10">
+                <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmPurchaseOrder.$invalid}" ng-disabled="frmPurchaseOrder.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                @*<button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>*@
+                <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetPurchaseOrderList()" ng-hide="SearchPerm == 'NO'"><i class="fa fa-search"></i>&nbspSearch</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="panel-content bg-light-blue">
+    <fieldset>
+        <legend>Project Information</legend>
+        <div class="form-group">
+
+            <div class="col-md-3">
+                <label class="control-label input-sm required">Project No</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectInfo()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                <input type="hidden" ng-model="uiID" disabled>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label input-sm">Dosage Form</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control input-sm" ng-model="DosageName" disabled>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label input-sm">Generic Name & Strength</label>
+            </div>
+            <div class="col-md-9">
+                <textarea class="form-control  input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled></textarea>
+            </div>
+        </div>
+        <div class="form-group">
+            @*<div class="col-md-3">
+                            <label class="control-label  input-sm  ">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" ng-model="DosageName" disabled>
+                        </div>*@
+            @*<div class="col-md-3">
+                            <label class="control-label  input-sm  ">Type</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white  input-sm" ng-model="Type">
+                        </div>*@
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>PR Information</legend>
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label input-sm required"> Finalize No</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control input-sm {{FinalizeNoClass}}" placeholder="{{FinalizeNoPlaceholder}}" ng-model="FinalizeNo" ng-dblclick="GetRequisitionInfoByFinalizeNo()" required>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label input-sm">Finalize Date</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control input-sm" id="FinalizeDate" ng-model="FinalizeDate" disabled>
+            </div>
+        </div>
+        <div class="form-group">
+
+            <div class="col-md-3">
+                <label class="control-label input-sm">Requisition No</label>
+            </div>
+            <div class="col-md-3">
+
+                <input type="text" class="form-control input-sm" id="RequisitionNo" readonly ng-model="RequisitionNo" disabled>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label input-sm">Requisition Date</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control input-sm" id="RequisitionDate" ng-model="RequisitionDate" disabled>
+                <input type="hidden" ng-model="uiID"/>
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <div class="col-md-3">
+                <label class="control-label input-sm">Po No</label>
+            </div>
+            <div class="col-md-3">
+
+                <input type="text" class="form-control input-sm" readonly ng-model="uiCode" placeholder="Auto Generated">
+            </div>
+            <div class="col-md-3">
+                <label class="control-label input-sm">Po Date</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control input-sm" ng-model="PoDate" disabled>
+                <input type="hidden" ng-model="uiID"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label input-sm">Manufacturer Name</label>
+            </div>
+            <div class="col-md-3">
+                <textarea type="text" class="form-control input-sm" rows="1" ng-model="ManufacturerName" disabled></textarea>        
+            </div>
+
+            <div class="col-md-3">
+                <label class="control-label input-sm">Supplier Name </label>
+            </div>
+            <div class="col-md-3">
+                <textarea type="text" class="form-control input-sm" rows="1" ng-model="SupplierName" disabled></textarea>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label input-sm">Local Agent</label>
+            </div>
+            <div class="col-md-3">
+                <textarea type="text" class="form-control input-sm" rows="1" ng-model="LocalAgentName" disabled></textarea>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label input-sm required">SCM Share Date</label>
+            </div>
+            <div class="col-md-3">
+                <datepicker date-format="dd/MM/yyyy"
+                            date-week-start-day="0"
+                            button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                            button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                    <input id="SCMShareDate" placeholder="Calender" ng-model="SCMShareDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" required readonly/>
+                </datepicker>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label input-sm required">Country of Origin</label>
+            </div>
+            <div class="col-md-3" ng-class="{'has-error':frmPurchaseOrder.CountryOfOrigin.$error.maxlength}">
+                <input type="text" class="form-control form-white input-sm" name="CountryOfOrigin" ng-maxlength="50" ng-model="CountryOfOrigin" required>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label input-sm required">Procurement Type</label>
+            </div>
+            <div class="col-md-3" ng-class="{'has-error':frmPurchaseOrder.ProcurementType.$error.maxlength}">
+                <input type="text" class="form-control form-white input-sm" name="ProcurementType" ng-maxlength="50" ng-model="ProcurementType" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label input-sm">Remarks</label>
+            </div>
+
+            <div class="col-md-3" ng-class="{'has-error':frmPurchaseOrder.Remarks.$error.maxlength}">
+                @*<input type="text" class="form-control form-white input-sm" ng-model="RemarksModal" required>*@
+                <textarea class="form-control form-white input-sm " rows="1" name="Remarks" ng-maxlength="500" ng-model="Remarks" ></textarea>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label input-sm required">Payment Mode</label>
+            </div>
+            <div class="col-md-3">
+                <select class="form-control form-white input-sm" ng-model="PaymentMode" ng-init="PaymentMode='TT'">
+                    <option value="TT">TT</option>
+                    <option value="LC">LC</option>
+                    <option value="CAD">CAD</option>
+                    <option value="LOCAL">LOCAL</option>
+                </select>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Item Information</legend>
+        <div class="row" style="margin-left: -2px; margin-right: -2px;">
+            @*<button class="btn btn-sm btn-embossed btn-primary btn-rounded" data-toggle="modal" data-target="#existingProductModal">Add Item</button>*@
+            @*<button class="btn btn-sm btn-embossed btn-primary btn-rounded" data-toggle="modal" data-target="#PurchaseOrderDtlInfoModal"><i class="fa fa-plus"></i>&nbspAdd Item</button>*@
+            <div id="gridPurchaseOrderDtl" ui-grid="gridPurchaseOrderDtlOptions" class="grid" style="height: 175px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+        </div>
+        <div class="row" style="margin-top: 9px;">
+            <div class="col-md-3">
+            </div>
+            <div class="col-md-3">
+            </div>
+            <div class="col-md-3">
+                <label class="control-label input-sm">Total Amount</label>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control form-white input-sm" ng-model="TotalAmount" readonly>
+            </div>
+        </div>
+    </fieldset>
+</div>
+</div>
+</div>
+<div class="modal fade" id="PRDetailsModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title">Purchase Order Information</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="form-horizontal" ng-form="frmPRDetails">
+                            <fieldset>
+                                <legend>PR Details</legend>
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">Item Type </label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <input type="text" class="form-control input-sm" ng-model="ItemTypeNameModal" disabled>
+                                        @*<textarea class="form-control form-white input-sm " rows="1" id="PRDetails" ng-model="ItemNameModal" required></textarea>*@
+                                        <input type="hidden" ng-model="ItemTypeCodeModal">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">Item Name </label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <input type="text" class="form-control input-sm" ng-model="ItemNameModal" disabled>
+                                        <input type="hidden" ng-model="ItemTypeCodeModal">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm">Specification</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control input-sm" ng-model="SpecificationModal" disabled>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">Unit of Measure</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control input-sm" ng-model="UnitMeasureModal" disabled>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">Quantity</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control input-sm number" ng-model="QtyModal" disabled>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">Price</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control input-sm number" ng-model="PriceModal" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">MOQ</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control input-sm number" ng-model="MOQModal" disabled>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">No Of Batch</label>
+                                    </div>
+                                    <div class="col-md-3" ng-class="{'has-error':frmPRDetails.NoOfBatchModal.$error.pattern}">
+                                        <input type="text" class="form-control form-white input-sm number" ng-pattern={{NumberPattern}} name="NoOfBatchModal" ng-model="NoOfBatchModal" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">Qty Per Batch</label>
+                                    </div>
+                                    <div class="col-md-3" ng-class="{'has-error':frmPRDetails.QtyPerBatchModal.$error.pattern}">
+                                        <input type="text" class="form-control form-white input-sm number" ng-pattern={{NumberPattern}} name="QtyPerBatchModal" ng-model="QtyPerBatchModal" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm required">Tentative Delivery Date</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <datepicker date-format="dd/MM/yyyy"
+                                                    date-week-start-day="0"
+                                                    button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                                    button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                            <input ng-model="TentativeDeliveryDateModal" type="text" placeholder="Calender" class="angular-datepicker-input form-white input-sm form-control clickable" required readonly/>
+                                        </datepicker>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm">Sap Pr. No</label>
+                                    </div>
+                                    <div class="col-md-3" ng-class="{'has-error':frmPRDetails.SapPrNoModal.$error.maxlength}">
+                                        <input type="text" class="form-control  input-sm number" name="SapPrNoModal" ng-maxlength="50" ng-model="SapPrNoModal" disabled>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm">Sap Pr. Date</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control input-sm" ng-model="SapPrDateModal" disabled>
+                                        <input type="hidden" class="form-control input-sm" ng-model="AmountModal" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+
+                                    <div class="col-md-3">
+                                        <label class="control-label input-sm  required">Sap Po No</label>
+                                    </div>
+                                    <div class="col-md-3" ng-class="{'has-error':frmPRDetails.SapPoNoModal.$error.maxlength}">
+                                        <input type="text" class="form-control form-white input-sm" name="SapPoNoModal" ng-maxlength="50" ng-model="SapPoNoModal" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="control-label  input-sm  required">Sap Po Date</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        @*<input type="text" class="form-control form-white input-sm number" ng-pattern={{NumberPattern}} ng-model="SapPoDateModal" disabled required>*@
+                                        <datepicker date-format="dd/MM/yyyy"
+                                                    date-week-start-day="0"
+                                                    button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                                    button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                            <input ng-model="SapPoDateModal" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" required readonly placeholder="Calender"/>
+                                        </datepicker>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+
+                                    <div class="col-md-3">
+                                        <label class="control-label  input-sm">Remarks</label>
+                                    </div>
+                                    <div class="col-md-9" ng-class="{'has-error':frmPRDetails.RemarksModal.$error.maxlength}">
+                                        @*<input type="text" class="form-control form-white input-sm" ng-model="RemarksModal" required>*@
+                                        <textarea class="form-control form-white input-sm " rows="1" name="RemarksModal" ng-maxlength="500" ng-model="RemarksModal" ></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-3">
+                                        &nbsp;
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        @*<input type="button" class="btn btn-embossed btn-primary btn-rounded btn-sm" value="Add Data" ng-click="addItemGridReferenceProductOptions()" ng-class="{'btn-transparent': frmReferenceProduct.$invalid}" ng-disabled="frmReferenceProduct.$invalid" ng-hide="ViewPerm == 'NO'" />*@
+                                        <button class="btn btn-sm btn-success " ng-click="addItemgridPurchaseOrderDtlOptions()" ng-class="{'btn-transparent': frmPRDetails.$invalid}" ng-disabled="frmPRDetails.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-plus"></i>&nbspAdd Data</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="AllProjectModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title"> Project Information</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridAllProject" ui-grid="gridAllProjectOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="RequisitionInfoModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title"> Final Requisition Information</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridFinalRequisitionInfo" ui-grid="gridFinalRequisitionInfoOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="PurchaseOrderModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="panel-content bg-light-blue">
+                <div class="modal-header">
+                    <h2 class="panel-title"> Requisition Information</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridPurchaseOrder" ui-grid="gridPurchaseOrderOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

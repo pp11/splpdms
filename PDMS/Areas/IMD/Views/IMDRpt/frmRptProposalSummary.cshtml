@@ -1,0 +1,61 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/PMD/ngCode/frmRptProposalSummary.js"></script>
+<div ng-app="myApp" ng-controller="myCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmRptProposalSummary">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>Summary Report</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="ProductSummaryDateWise()" ng-class="{'btn-transparent': frmRptProposalSummary.$invalid}" ng-disabled="frmRptProposalSummary.$invalid"><i class="fa fa-save"></i>Generate</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm required">From Date</label> 
+                    </div>
+                    <div class="col-md-3">
+                        <datepicker date-format="dd/MM/yyyy"
+                                    date-week-start-day="0"
+                                    button-prev=' <i class="fa fa-arrow-circle-left"></i>'
+                                    button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                            <input id="FromDate" readonly placeholder="Calendar" ng-model="FromDate" type="text" class="angular-datepicker-input form-white input-sm form-control" required />
+                        </datepicker>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label input-sm required">To Date</label>
+                    </div>
+                    <div class="col-md-3">
+                        <datepicker date-format="dd/MM/yyyy"
+                                    date-week-start-day="0"
+                                    button-prev=' <i class="fa fa-arrow-circle-left"></i>'
+                                    button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                            <input id="ToDate" readonly placeholder="Calendar" ng-model="ToDate" type="text" class="angular-datepicker-input form-white input-sm form-control" required />
+                        </datepicker>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <br />
+                    <div class="row" style="margin-left: -2px;margin-right: -2px;">
+                        <div id="gridProductSummaryDateWise" ui-grid="gridProductSummaryDateWiseOptions" ui-grid-cell-selection ui-grid-move-columns ui-grid-cellNav class="grid" style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns ui-grid-exporter></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

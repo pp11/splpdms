@@ -1,0 +1,135 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Areas/Security/ngCode/frmMailConfig.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmMailConfig">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmMailConfig.$invalid}" ng-disabled="frmMailConfig.$invalid"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Menu Head</label>
+                    </div>
+                    <div class="col-md-3">
+                        @*<select class="form-control form-white input-sm" id="MH_ID" ng-model="MH_ID" data-ng-options="c.ID as c.Nm for c in MHListCombo" ng-change="GetSubMenuList()" required>
+                                <option value="">Please Select</option>
+                            </select>*@
+
+                        <ui-select class="form-control form-white input-sm" ng-model="frmMailConfig.MH_ID" theme="select2" ng-disabled="uiSelectDisable" ng-change="GetSubMenuList()" required>
+                            <ui-select-match placeholder="Select Module">{{$select.selected.Nm}}</ui-select-match>
+                            <ui-select-choices repeat="MH in MHListCombo | propsFilter: {Nm: $select.search}">
+                                <div ng-bind-html="MH.Nm | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select>
+
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Sub Menu</label>
+                    </div>
+                    <div class="col-md-5">
+                        <ui-select class="form-control form-white input-sm" ng-model="frmMailConfig.SM_ID" theme="select2" ng-disabled="uiSelectDisable" ng-change="GetMlListBySubDeptUser()" required>
+                            <ui-select-match placeholder="Select Form">{{$select.selected.Nm}}</ui-select-match>
+                            <ui-select-choices repeat="SM in SMListCombo | propsFilter: {Nm: $select.search}">
+                                <div ng-bind-html="SM.Nm | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Department</label>
+                    </div>
+                    <div class="col-md-3">
+                        <ui-select class="form-control form-white input-sm" ng-model="frmMailConfig.Dept_Code" theme="select2" ng-disabled="uiSelectDisable" ng-change="GetEmployeeList()" required>
+                            <ui-select-match placeholder="Select a Department">{{$select.selected.ShortName}}</ui-select-match>
+                            <ui-select-choices repeat="department.DepartmentCode as department in Departments | propsFilter: {ShortName: $select.search}">
+                                <div ng-bind-html="department.ShortName | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Employee Name</label>
+                    </div>
+                    <div class="col-md-5">
+                        <ui-select class="form-control form-white input-sm" ng-model="frmMailConfig.Emp_ID" theme="select2" required>
+                            <ui-select-match placeholder="Select an Employee">{{$select.selected.EmployeeName}}</ui-select-match>
+                            <ui-select-choices repeat="employee  in Employees | propsFilter: {EmployeeName: $select.search,DepartmentName: $select.search,DesignationName: $select.search}">
+                                <div ng-bind-html="employee.EmployeeName | highlight: $select.search"></div>
+                                <small>
+                                    <b><u>Designation :</u></b> <span ng-bind-html="''+employee.DesignationName | highlight: $select.search"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <b><u>Department : </u></b> <span ng-bind-html="''+employee.DepartmentName | highlight: $select.search"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                </small>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Notification For</label>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control form-white input-sm" id="Notify_For" ng-model="Notify_For" required>
+                            <option value="">Please Select</option>
+                            <option value="Proposal">Proposal</option>
+                            <option value="Project">Project</option>
+                            <option value="Common">Common</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="control-label input-sm required">Select Mail Type</label>
+                    </div>
+                    <div class="col-md-5">
+                        <ui-select class="form-control form-white input-sm" ng-model="frmMailConfig.ML_ID" theme="select2" ng-disabled="uiSelectDisable" required>
+                            <ui-select-match placeholder="Select a Mail Type">{{$select.selected.ML_Name}}</ui-select-match>
+                            <ui-select-choices repeat="MLList.ID as MLList in MLList | propsFilter: {ML_Name: $select.search, Mail_Body: $select.search}">
+                                <div ng-bind-html="MLList.ML_Name | highlight: $select.search"></div>
+                                <small>
+                                    <b><u>Mail Sub:</u> </b>
+                                    <span ng-bind-html="''+MLList.Mail_Sub | highlight: $select.search"></span>
+                                    <br /><b><u>Mail Body:</u> </b>
+                                    <span ng-bind-html="''+MLList.Mail_Body | highlight: $select.search"></span>
+                                </small>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+
+                <br />
+                <div class="row">
+                    <div id="gridMLConf" ui-grid="gridMLConfOptions" class="grid" style="padding-left: 1%; height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

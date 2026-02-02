@@ -1,0 +1,100 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Areas/ADL_FP/ngCode/frmRptStabilityStudy.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmRptStabilityStudy">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>Stability Study Report</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="EmpProjectMapDetails()" ng-class="{'btn-transparent': frmRptStabilityStudy.$invalid}" ng-disabled="frmRptStabilityStudy.$invalid"><i class="fa fa-save"></i>Generate</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+
+                <div class="form-group">
+
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm">Select Project</label>
+                    </div>
+                    <div class="col-md-7">
+
+                        <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Generic Name & Strength</label>
+                    </div>
+                    <div class="col-md-9">
+                        @*<input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" disabled required>*@
+                        <textarea class="form-control  input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Therapeutic Class</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="TherapeuticName" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Dosage Form</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="DosageName" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Company</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="CompanyName" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label  input-sm  ">Unit</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control  input-sm" ng-model="CompUnitName" disabled>
+                    </div>
+                </div>
+                <br />
+                <div class="row" style="margin-left: -2px;margin-right: -2px;">
+                    <div id="gridEmpProjectMap" ui-grid="gridEmpProjectMapOptions" ui-grid-cell-selection ui-grid-cellNav class="grid" style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns ui-grid-exporter></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="AllProjectModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="panel-title">Project List</h2>
+                    <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div id="gridAllProject" ui-grid="gridAllProjectOptions" class="grid" style="padding-left: 1%; height: 350px; width: 98.6%;" ui-grid-auto-resize></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

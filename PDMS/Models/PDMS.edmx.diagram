@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="93c895396fef4cb8855233158941c8aa" Name="Diagram1" ZoomLevel="100">
+        <EntityTypeShape EntityType="PDMSModel.ActivityTaskMapping" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlFpFinalStpSpecPrepare" Width="1.5" PointX="2.75" PointY="9.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlFpGapAnalysi" Width="1.5" PointX="5.75" PointY="18.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlFpMethodDevelopment" Width="1.5" PointX="7.75" PointY="18.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlFpMethodTransfer" Width="1.5" PointX="5.75" PointY="21.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlFpQcSpecPrepare" Width="1.5" PointX="7.75" PointY="21.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlFpStpSpecPrepare" Width="1.5" PointX="17.75" PointY="22.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlRmGapAnalysi" Width="1.5" PointX="19.75" PointY="23.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlRmItemAnalysi" Width="1.5" PointX="25.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlRmMethodTransfer" Width="1.5" PointX="5.75" PointY="25.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlRmReportingQAInfo" Width="1.5" PointX="25.75" PointY="4.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlRmSpecStpPrepare" Width="1.5" PointX="7.75" PointY="25.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlStabilityStudyDtl" Width="1.5" PointX="3" PointY="25.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlStabilityStudyMst" Width="1.5" PointX="0.75" PointY="25" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlValidationDocCollect" Width="1.5" PointX="9.75" PointY="25.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlValidationInitiateNumber" Width="1.5" PointX="25.75" PointY="17.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlValidationPerformValidation" Width="1.5" PointX="17.75" PointY="26.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlValidationPrepareValidation" Width="1.5" PointX="19.75" PointY="26.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.AdlValidationPrepareValidationReport" Width="1.5" PointX="21.75" PointY="26.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ApproveAnnexure" Width="1.5" PointX="23.75" PointY="26.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.BatchTestResultDtl" Width="1.5" PointX="15" PointY="24.625" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.BatchTestResultMst" Width="1.5" PointX="12.75" PointY="24" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.BlockListNocInfo" Width="1.5" PointX="25.75" PointY="26.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.CompanyInfo" Width="1.5" PointX="27.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.CompSectionInfo" Width="1.5" PointX="27.75" PointY="3.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.CompUnitInfo" Width="1.5" PointX="27.75" PointY="6.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.CountryInfo" Width="1.5" PointX="27.75" PointY="9.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.CurrencyInfo" Width="1.5" PointX="27.75" PointY="12.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.DepartmentInfo" Width="1.5" PointX="27.75" PointY="15.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.DepartmentWiseProjectActivity" Width="1.5" PointX="27.75" PointY="18.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.DeptWiseActivitySeq" Width="1.5" PointX="27.75" PointY="22.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.DesignationInfo" Width="1.5" PointX="27.75" PointY="25.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.DocumentsReceiveDtl" Width="1.5" PointX="25" PointY="23.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.DocumentsReceiveMst" Width="1.5" PointX="22.75" PointY="23" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.DocUpInfo" Width="1.5" PointX="11.75" PointY="28.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.DosageFormInfo" Width="1.5" PointX="13.75" PointY="28.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.EmployeeInfo" Width="1.5" PointX="5.75" PointY="1" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.EmpProjectMapping" Width="1.5" PointX="27.75" PointY="28.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.EmpProposalMapping" Width="1.5" PointX="29.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.EmpUnitMapping" Width="1.5" PointX="0.75" PointY="29.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDBatchTestRequestDtl" Width="1.5" PointX="25" PointY="14.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDBatchTestRequestMst" Width="1.5" PointX="22.75" PointY="13" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDBatchTrial" Width="1.5" PointX="2.75" PointY="29.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDDesignOfExperiment" Width="1.5" PointX="29.75" PointY="3.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDDesignStabilityProtocol" Width="1.5" PointX="29.75" PointY="7.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDDrugExcipientTest" Width="1.5" PointX="7.75" PointY="29.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDInformPPIC" Width="1.5" PointX="29.75" PointY="11.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDInformProjectItemDtl" Width="1.5" PointX="25" PointY="9" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDInformProjectItemMst" Width="1.5" PointX="22.75" PointY="9" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDItemAnalysi" Width="1.5" PointX="29.75" PointY="14.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDLiteratureReview" Width="1.5" PointX="15.75" PointY="29.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDMachineriesTest" Width="1.5" PointX="17.75" PointY="29.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDPdrPrepare" Width="1.5" PointX="29.75" PointY="18.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDPreformulationStudy" Width="1.5" PointX="29.75" PointY="22.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDPrototypeTrial" Width="1.5" PointX="29.75" PointY="26.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDQtpp" Width="1.5" PointX="4.75" PointY="30.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDRecipeShare" Width="1.5" PointX="19.75" PointY="30.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDSampleSurvey" Width="1.5" PointX="21.75" PointY="30.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDSendDocToRAF" Width="1.5" PointX="29.75" PointY="30.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDSendDtlSampleToRAF" Width="1.5" PointX="31.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDSendValidationRequest" Width="1.5" PointX="31.75" PointY="3.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDStabilityBatchTrial" Width="1.5" PointX="31.75" PointY="6.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDStabilityResultShare" Width="1.5" PointX="31.75" PointY="10.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDStabilityTestRequestDtl" Width="1.5" PointX="23" PointY="19.625" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDStabilityTestRequestMst" Width="1.5" PointX="20.75" PointY="19" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FDTechnicalDataPrepare" Width="1.5" PointX="31.75" PointY="14.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ForwardAnnexure" Width="1.5" PointX="31.75" PointY="18.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.GanttChartApprovalDtl" Width="1.5" PointX="23.75" PointY="31.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.GanttChartDtl" Width="1.5" PointX="23" PointY="5" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.GanttChartMst" Width="1.5" PointX="20.75" PointY="5.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.GenericInfo" Width="1.5" PointX="31.75" PointY="29.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ItemSourcingVendorInfo" Width="1.5" PointX="13.75" PointY="32.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ItemTypeInfo" Width="1.5" PointX="25.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PDMSModel.ManufacturerFeasibilityReport" Width="1.5" PointX="31.75" PointY="32.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ManufacturingFeasibilityStudy" Width="1.5" PointX="33.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrAvailableDoseDtl" Width="1.5" PointX="6.75" PointY="33.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrDirectCompititorDtl" Width="1.5" PointX="33.75" PointY="7.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrDoseStrategyDtl" Width="1.5" PointX="8.75" PointY="33.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrIndirectCompititorDtl" Width="1.5" PointX="10.75" PointY="33.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrLeadingBrandPriceDtl" Width="1.5" PointX="33.75" PointY="11.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrMarketAnalysisDtl" Width="1.5" PointX="33.75" PointY="15.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrMst" Width="1.5" PointX="15.75" PointY="33.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroFpDocumentation" Width="1.5" PointX="33.75" PointY="18.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroFpMethodFinalize" Width="1.5" PointX="33.75" PointY="22.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroFpMethodValidation" Width="1.5" PointX="33.75" PointY="27.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroFpSampling" Width="1.5" PointX="33.75" PointY="31.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroFpSpecStpPrepare" Width="1.5" PointX="0.75" PointY="34.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroFpTestingDtl" Width="1.5" PointX="23" PointY="1.25" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroFpTestingMst" Width="1.5" PointX="20.75" PointY="1" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroItemDocumentation" Width="1.5" PointX="2.75" PointY="34.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroItemMethodFinalize" Width="1.5" PointX="17.75" PointY="34.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroItemMethodValidation" Width="1.5" PointX="19.75" PointY="34.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroItemSampling" Width="1.5" PointX="27.75" PointY="34.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroItemSpecStpPrepare" Width="1.5" PointX="35.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroItemTestingDtl" Width="1.5" PointX="18" PointY="19.625" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MicroItemTestingMst" Width="1.5" PointX="15.75" PointY="19" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MlConfSequence" Width="1.5" PointX="35.75" PointY="4.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PackagingModeInfo" Width="1.5" PointX="35.75" PointY="8.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PackSizeInfo" Width="1.5" PointX="35.75" PointY="11.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PharmaCompanyInfo" Width="1.5" PointX="35.75" PointY="14.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDBrandApproval" Width="1.5" PointX="35.75" PointY="17.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDBrandApprovalMarketedBrand" Width="1.5" PointX="35.75" PointY="20.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDBrandApprovalProposedBrand" Width="1.5" PointX="21.75" PointY="35.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDBusinessPlan" Width="1.5" PointX="35.75" PointY="23.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDDtlSampleApproval" Width="1.5" PointX="23.75" PointY="35.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDMaterialRequisition" Width="1.5" PointX="35.75" PointY="26.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDPpmPrepareAndApproval" Width="1.5" PointX="35.75" PointY="29.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDPpmPrinting" Width="1.5" PointX="35.75" PointY="33.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDPriceApproval" Width="1.5" PointX="4.75" PointY="36.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDRecipeApproval" Width="1.5" PointX="6.75" PointY="36.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PMDSamplePpmAllocation" Width="1.5" PointX="12.75" PointY="36.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PoDtl" Width="1.5" PointX="3" PointY="19.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PoMst" Width="1.5" PointX="0.75" PointY="19" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PoPvBatchDetail" Width="1.5" PointX="29.75" PointY="36.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PoReceiveInfo" Width="1.5" PointX="31.75" PointY="36.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PrepareAnnexure" Width="1.5" PointX="33.75" PointY="36.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PrimaryPackagingDtl" Width="1.5" PointX="20" PointY="15.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.PrimaryPackagingMst" Width="1.5" PointX="17.75" PointY="15" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProductBrief" Width="1.5" PointX="10.75" PointY="18.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProductBriefApproval" Width="1.5" PointX="13" PointY="19.625" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProductionClearance" Width="1.5" PointX="35.75" PointY="36.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProductLaunching" Width="1.5" PointX="37.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProductNature" Width="1.5" PointX="37.75" PointY="4.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProjectApprovalDtl" Width="1.5" PointX="37.75" PointY="7.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProjectApprovalMst" Width="1.5" PointX="8.75" PointY="37.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProposalMarketBdDtl" Width="1.5" PointX="37.75" PointY="11.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProposalMst" Width="1.5" PointX="37.75" PointY="15.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProposalReferenceDtl" Width="1.5" PointX="37.75" PointY="24.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProposalTypeInfo" Width="1.5" PointX="37.75" PointY="28.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProposalUnitSelectionDtl" Width="1.5" PointX="20" PointY="11" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ProposalUnitSelectionMst" Width="1.5" PointX="17.75" PointY="10.875" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.QACcrRaise" Width="1.5" PointX="37.75" PointY="31.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.QAItemResultCheck" Width="1.5" PointX="37.75" PointY="35.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.QALogBookEntry" Width="1.5" PointX="0.75" PointY="38.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RAFSendDtlSampleToPMD" Width="1.5" PointX="25.75" PointY="38.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RequisitionApiExDtl" Width="1.5" PointX="18" PointY="6" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RequisitionApiExMst" Width="1.5" PointX="15.75" PointY="6.5" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RequisitionPkgDtl" Width="1.5" PointX="18" PointY="1" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RequisitionPkgMst" Width="1.5" PointX="15.75" PointY="1.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RequisitionRld" Width="1.5" PointX="39.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RequisitionToolsDtl" Width="1.5" PointX="8" PointY="14" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RequisitionToolsMst" Width="1.5" PointX="5.75" PointY="14.375" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.ReviewAnnexure" Width="1.5" PointX="39.75" PointY="7.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RouteOfAdministration" Width="1.5" PointX="39.75" PointY="11.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.SecondaryPackaging" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.SecondaryPackagingApprovalDtl" Width="1.5" PointX="3" PointY="1.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.SecondaryPackagingCheckDtl" Width="1.5" PointX="3" PointY="5" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.StrengthInfo" Width="1.5" PointX="39.75" PointY="14.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TfrDtl" Width="1.5" PointX="39.75" PointY="17.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TfrMst" Width="1.5" PointX="17.75" PointY="39.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TherapeuticInfo" Width="1.5" PointX="19.75" PointY="39.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TsdCSDtl" Width="1.5" PointX="15" PointY="13.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TsdCSMst" Width="1.5" PointX="12.75" PointY="13" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDItemSourcingDtl" Width="1.5" PointX="3" PointY="13.5" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDItemSourcingMst" Width="1.5" PointX="0.75" PointY="13" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDProjectWiseVendorInfo" Width="1.5" PointX="39.75" PointY="21.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDQuotationDtl" Width="1.5" PointX="13" PointY="8.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDQuotationMst" Width="1.5" PointX="10.75" PointY="8" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDReqPriceApprovalDtl" Width="1.5" PointX="13" PointY="2.375" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDReqPriceApprovalMst" Width="1.5" PointX="10.75" PointY="1.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDRequisitionFinalizeDtl" Width="1.5" PointX="8" PointY="9" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDRequisitionFinalizeMst" Width="1.5" PointX="5.75" PointY="9.125" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDSampleSendInfo" Width="1.5" PointX="21.75" PointY="39.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDSendDocumentsDtl" Width="1.5" PointX="8" PointY="5" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.TSDSendDocumentsMst" Width="1.5" PointX="5.75" PointY="5" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.Audit_Trail" Width="1.5" PointX="39.75" PointY="27.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MailTrack" Width="1.5" PointX="39.75" PointY="31.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MLConf" Width="1.5" PointX="39.75" PointY="35.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MLMng" Width="1.5" PointX="39.75" PointY="39.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MNConf" Width="1.5" PointX="2.75" PointY="40.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RL" Width="1.5" PointX="2.75" PointY="16.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RLConf" Width="1.5" PointX="4.75" PointY="40.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RPTConf" Width="1.5" PointX="10.75" PointY="40.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.RPTMng" Width="1.5" PointX="12.75" PointY="40.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.SecMH" Width="1.5" PointX="33.75" PointY="40.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.SecSM" Width="1.5" PointX="41.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.UserLogin" Width="1.5" PointX="8" PointY="1.375" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.FrmSpclRole" Width="1.5" PointX="41.75" PointY="3.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrAvailableDoseDtl_Bak" Width="1.5" PointX="41.75" PointY="6.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrDirectCompititorDtl_Bak" Width="1.5" PointX="6.75" PointY="41.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrDoseStrategyDtl_Bak" Width="1.5" PointX="41.75" PointY="9.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrIndirectCompititorDtl_Bak" Width="1.5" PointX="41.75" PointY="12.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrLeadingBrandPriceDtl_Bak" Width="1.5" PointX="41.75" PointY="16.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.MfrMst_BAK" Width="1.5" PointX="41.75" PointY="20.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.StrengthInfoBK" Width="1.5" PointX="41.75" PointY="28.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.UnitInfo" Width="1.5" PointX="41.75" PointY="31.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.getMethodCountForAdlRm" Width="1.5" PointX="41.75" PointY="34.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_BatchTrialTestReqType" Width="1.5" PointX="35.75" PointY="41.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_DeptWiseProjectActivity" Width="1.5" PointX="41.75" PointY="37.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_EmpInfo" Width="1.5" PointX="41.75" PointY="41.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_GanttChart" Width="1.5" PointX="14.75" PointY="42.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_LRGAInfo" Width="1.5" PointX="23.75" PointY="42.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_MicroSamplingDuration" Width="1.5" PointX="25.75" PointY="42.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_ProductInfo" Width="1.5" PointX="27.75" PointY="42.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_ProductProposal" Width="1.5" PointX="29.75" PointY="42.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_ProjectStabilityBatchList" Width="1.5" PointX="37.75" PointY="42.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_ProjectTrialDuration" Width="1.5" PointX="43.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_ProjectWiseItemList" Width="1.5" PointX="43.75" PointY="4.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_ProposalDeptAllActivity" Width="1.5" PointX="43.75" PointY="7.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_ProposalUnitCheck" Width="1.5" PointX="8.75" PointY="43.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RequisitionDetails" Width="1.5" PointX="10.75" PointY="43.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_ReqWiseSendSapmpleDetails" Width="1.5" PointX="43.75" PointY="11.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_AnnexureApprovalStatus" Width="1.5" PointX="43.75" PointY="17.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_AuditTrail" Width="1.5" PointX="43.75" PointY="23.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_CompStatement" Width="1.5" PointX="43.75" PointY="28.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_DateWiseLncingPrdctDtl" Width="1.5" PointX="31.75" PointY="43.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_DptCompleteActivity" Width="1.5" PointX="43.75" PointY="35.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_DptCompleteActivity_bk" Width="1.5" PointX="43.75" PointY="41.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_DTLSampleApprovalStatus" Width="1.5" PointX="2.75" PointY="44.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_FDBatchHtry" Width="1.5" PointX="16.75" PointY="44.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ItemAnalysisSTAdlRm" Width="1.5" PointX="18.75" PointY="44.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ItemAnalysisSTMic" Width="1.5" PointX="20.75" PointY="44.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ManufacturingFeasibilityStudy" Width="1.5" PointX="33.75" PointY="44.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_MFR" Width="1.5" PointX="45.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_MFStudy" Width="1.5" PointX="4.75" PointY="45.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_NewProductProposal" Width="1.5" PointX="45.75" PointY="5.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_PendingFinalRequisition" Width="1.5" PointX="45.75" PointY="16.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_PendingProLaunch" Width="1.5" PointX="45.75" PointY="22.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_POPVBatchDetails" Width="1.5" PointX="45.75" PointY="25.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_PoReciveDetails" Width="1.5" PointX="45.75" PointY="31.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_PrimaryPackaging" Width="1.5" PointX="35.75" PointY="45.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ProductBrief" Width="1.5" PointX="45.75" PointY="37.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ProjectWiseItemDetails" Width="1.5" PointX="37.75" PointY="45.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ProposalApproval" Width="1.5" PointX="39.75" PointY="45.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ProposalSummaryFinal" Width="1.5" PointX="6.75" PointY="46.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ProposalSummaryFinal_BAK" Width="1.5" PointX="22.75" PointY="46.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_ProposalSummaryPVT" Width="1.5" PointX="24.75" PointY="46.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_PurchaseReqHtry" Width="1.5" PointX="26.75" PointY="46.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_PurchaseRLD" Width="1.5" PointX="41.75" PointY="46.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_QALogBook" Width="1.5" PointX="43.75" PointY="46.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_QuoationDetails" Width="1.5" PointX="45.75" PointY="46.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_RecipeApprovalStatus" Width="1.5" PointX="47.75" PointY="0.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_StabilityStudy" Width="1.5" PointX="47.75" PointY="5.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_TfrDetails" Width="1.5" PointX="47.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_TsdPurchaseOrder" Width="1.5" PointX="12.75" PointY="47.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_TsdReqFinalize" Width="1.5" PointX="47.75" PointY="18.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_TsdReqPriceApproval" Width="1.5" PointX="47.75" PointY="25.75" IsExpanded="false" />
+        <EntityTypeShape EntityType="PDMSModel.VW_Login" Width="1.5" PointX="47.75" PointY="32.75" IsExpanded="false" />
+        <AssociationConnector Association="PDMSModel.FK_AdlStabilityStudyDtl" />
+        <AssociationConnector Association="PDMSModel.FK_BatchTestResultDtl" />
+        <AssociationConnector Association="PDMSModel.FK_DocumentsReceiveMstID" />
+        <AssociationConnector Association="PDMSModel.FK_UserLogin_EmployeeInfo" />
+        <AssociationConnector Association="PDMSModel.FK_FDBatchTestRequestDtl" />
+        <AssociationConnector Association="PDMSModel.FK_InformProjectItemMstID" />
+        <AssociationConnector Association="PDMSModel.FK_FDStabilityTestRequestDtl" />
+        <AssociationConnector Association="PDMSModel.FK_GanttChartDtlMstID" />
+        <AssociationConnector Association="PDMSModel.FK_MicroFpTestingSlNo" />
+        <AssociationConnector Association="PDMSModel.FK_MicroItemTestingMstId" />
+        <AssociationConnector Association="PDMSModel.FK_PoDtlMstID" />
+        <AssociationConnector Association="PDMSModel.FK_PrimaryPackagingID" />
+        <AssociationConnector Association="PDMSModel.FK_ProductBriefApprovalBriefID" />
+        <AssociationConnector Association="PDMSModel.FK_UnitSelectMstID" />
+        <AssociationConnector Association="PDMSModel.FK_RequisitionApiExMstNo" />
+        <AssociationConnector Association="PDMSModel.FK_RequisitionPkgDtlMstNo" />
+        <AssociationConnector Association="PDMSModel.FK_RequisitionToolsDtlMstNo" />
+        <AssociationConnector Association="PDMSModel.FK_SecondaryPackagingApprovalMstID" />
+        <AssociationConnector Association="PDMSModel.FK_SecondaryPackagingCheckMstID" />
+        <AssociationConnector Association="PDMSModel.FK_CSDtlMstNo" />
+        <AssociationConnector Association="PDMSModel.FK_TSDItemSourcingDtl" />
+        <AssociationConnector Association="PDMSModel.FK_QuotationDtlMstNo" />
+        <AssociationConnector Association="PDMSModel.FK_TSDReqPriceApprovalDtlMstNo" />
+        <AssociationConnector Association="PDMSModel.FK_RequisitionFinalizeMstNo" />
+        <AssociationConnector Association="PDMSModel.FK_SendDocMstId" />
+        <EntityTypeShape EntityType="PDMSModel.FrmTdsMaterialSending" Width="1.5" PointX="48.375" PointY="37.75" IsExpanded="false" />
+        <AssociationConnector Association="PDMSModel.FK_TfrMstID" />
+        <EntityTypeShape EntityType="PDMSModel.TargetMarketInfo" Width="1.5" PointX="48.375" PointY="47.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PDMSModel.ProductLaunchingStatu" Width="4" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="PDMSModel.VW_RPT_DateWiseLncingStatusDtl" Width="4.125" PointX="10.375" PointY="3.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

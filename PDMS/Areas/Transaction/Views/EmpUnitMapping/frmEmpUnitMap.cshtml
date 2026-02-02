@@ -1,0 +1,75 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Areas/Transaction/ngCode/frmEmpUnitMap.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmEmpUnitMap">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmEmpUnitMap.$invalid}" ng-disabled="frmEmpUnitMap.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label input-sm required">Employee Name</label>
+                    </div>
+                    <div class="col-md-9">
+                        <ui-select class="form-control input-sm form-white" ng-model="frmEmpUnitMap.Emp_ID" ng-change="GetMappingListByEmpID()" theme="select2" required>
+                            <ui-select-match placeholder="Select Employee">{{$select.selected.EmployeeName}}</ui-select-match>
+                            <ui-select-choices repeat="employee.EmployeeID as employee in Employees | propsFilter: {EmployeeName: $select.search, DepartmentName: $select.search, DesignationName: $select.search}">
+                                <div ng-bind-html="employee.EmployeeName | highlight: $select.search"></div>
+                                <small>
+                                    Dept.:  <span ng-bind-html="''+employee.DepartmentName | highlight: $select.search"></span>  &nbsp;&nbsp;&nbsp;
+                                    Desg.: <span ng-bind-html="''+employee.DesignationName | highlight: $select.search"></span>
+                                </small>
+                            </ui-select-choices>
+                        </ui-select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label input-sm required">Company Name</label>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control input-sm form-white input-sm" id="CompanyCode" ng-model="CompanyCode" data-ng-options="c.CompanyCode as c.CompanyName for c in compListCombo" ng-change="GetUnitByCompany()" required>
+                            <option value="">Please Select</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="control-label input-sm required">Unit Name</label>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-control form-white input-sm" id="UnitCode" ng-model="CompUnitCode" data-ng-options="c.CompUnitCode as c.CompUnitName for c in unitListCombo" required>
+                            <option value="">Please Select</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div id="gridEmpMap" ui-grid="gridEmpMapOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+        </div>
+    </div>
+</div>

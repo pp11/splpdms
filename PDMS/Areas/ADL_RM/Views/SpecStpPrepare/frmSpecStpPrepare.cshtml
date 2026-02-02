@@ -1,0 +1,275 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<script src="~/Areas/ADL_RM/ngCode/frmSpecStpPrepare.js"></script>
+
+<div ng-app="myApp" ng-controller="SpecStpPrepareCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmSpecStpPrepare">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-show="btndis" ng-click="SaveData()" ng-class="{'btn-transparent': frmSpecStpPrepare.$invalid}" ng-disabled="frmSpecStpPrepare.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-click="GetSpecStpPrepareList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>Project Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required ">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+
+                            <input type="hidden" class="form-control  input-sm" id="AdlRmSpecStpPrepareID" ng-model="AdlRmSpecStpPrepareID">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Generic & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength"  disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm"  disabled>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm pull-right ">Therapeutic class</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="TherapeuticClass" ng-model="TherapeuticClass"  disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Item Details</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Item Name</label>
+                        </div>
+
+                        <div class="col-md-4">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetItemList()" id="ItemName" readonly placeholder="Please Double Click Here" ng-model="ItemName" required>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label pull-right   input-sm required">Type</label>
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="hidden" class="form-control  input-sm" id="ItemTypeCode" ng-model="ItemTypeCode" required disabled>
+                            <input type="text" class="form-control  input-sm" id="ItemTypeName" ng-model="ItemTypeName" required disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm ">Manufacturer</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="ManufacturerName" ng-model="ManufacturerName" disabled>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label pull-right  input-sm ">QA Control No</label>
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="QAControlNo" ng-model="QAControlNo" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm ">Supplier</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="SupplierName" ng-model="SupplierName" disabled>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label pull-right  input-sm ">Local Agent</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="LocalAgentName" ng-model="LocalAgentName" disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Spec & Stp Prepare</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label required input-sm">Method Type</label>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select class="form-control form-white input-sm" id="MethodType" ng-change="GetCount()" ng-model="MethodType" required ng-init="MethodType=''">
+                                <option value="">Please Select</option>
+                                <option value="STP">STP</option>
+                                <option value="SPEC">SPEC</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-1"></div>
+
+                        <div class="col-md-2">
+                            <label class="control-label pull-right input-sm">Result Share Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="ShareWithOthersDate" readonly placeholder="Calendar" ng-model="ShareWithOthersDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" />
+                            </datepicker>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label for="field-1" class="control-label  input-sm required ">Start Time</label>
+                        </div>
+                        @*<input type="text" class="form-control form-white input-sm" id="StartTimeModal" ng-model="StartTimeModal" disabled required>*@
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="StartDate" readonly placeholder="Calendar" ng-model="StartTimeModal" type="text" class="angular-datepicker-input form-white input-sm form-control required clickable" required />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-1"></div>
+
+                        <div class="col-md-2">
+                            <label for="field-1" class="control-label  pull-right input-sm ">End Time</label>
+                        </div>
+                        @*<input type="text" class="form-control form-white input-sm" id="EndTimeModal" ng-model="EndTimeModal" disabled required>*@
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="EndTimeModal" readonly placeholder="Calendar" ng-model="EndTimeModal" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" />
+                            </datepicker>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Remarks </label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmSpecStpPrepare.Remarks.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="Remarks" name="Remarks" ng-maxlength="500" ng-model="Remarks" placeholder="Remarks"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Document Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm ">Document Name</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmSpecStpPrepare.DocName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="DocName" name="DocName" ng-maxlength="50" ng-model="DocName">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="file" style="background-color: #e2ebef;" class="form-control form-white input-sm" id="DocFile" ng-model="DocFile">
+                        </div><div class="col-md-2">
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-click="UploadDocument('SpecStpPrepare','AdlRmSpecStpPrepareID')"><i class="fa fa-upload"></i>&nbspUpload</button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left: -2px;">
+                        <div id="gridDo" ui-grid="gridDocOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllProjectModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridAllProject" ui-grid="gridAllProjectOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+    </div>
+
+    <div class="modal fade" id="ItemListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridItemList" ui-grid="gridItemListOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="SpecStpPrepareModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">STP & Spec Details</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridSpecStpPrepare" ui-grid="gridSpecStpPrepareOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

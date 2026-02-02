@@ -1,0 +1,312 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .grey .ui-grid-cell-contents {
+        background-color: #91e085;
+    }
+</style>
+<script src="~/Areas/PMD/ngCode/frmProductBrief.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmProductBrief">
+        <div ng-init="frmProductBrief.Department='@ViewData["Department"]'"></div>
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmProductBrief.$invalid || isDisable}" ng-disabled="frmProductBrief.$invalid || isDisable" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetProjectBriefList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend> General Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required ">Project No</label>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Press Double Click Here" ng-model="ProjectNo" required>
+                        </div>
+                        @*<div class="col-md-3">
+                            <label class="control-label input-sm required ">Proposal No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProposalInfo()" id="ProposalNo" readonly placeholder="Please Double Click Here"  ng-model="ProposalNo" required>*@
+                        @*<input type="text" class="form-control input-sm" id="ProposalNo" placeholder="Auto Generated" ng-model="uiCode" disabled>*@
+
+                        @*  </div>*@
+                        @*<div class="col-md-3">
+                            <label class="control-label input-sm">Time Line</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="ProposalDate" ng-model="ProposalDate" disabled>
+                        </div>*@
+                        <div class="col-md-1" style="padding: 0;">
+                            <label class="control-label  input-sm">Proposal No</label>
+                        </div>
+                        <div class="col-md-1" style="padding: 0;">
+                            <input type="text" class="form-control input-sm" id="ProposalNo" ng-model="ProposalNo" disabled required>
+                            <input type="hidden" ng-model="uiID" />
+                            <input type="hidden" ng-model="uiCode" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm">Proposed Brand Name</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmProductBrief.DataSource.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="ProposedBrandName" name="DataSource" ng-maxlength="100" ng-model="ProposedBrandName">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-2" style="padding-right:  0;padding-left: 25px;">
+                            <label class="control-label  input-sm  " style="padding: 0;">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-4" style="padding-right:  0;">
+                            <input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" disabled required>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm" disabled required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Product Description (Physical Appearance)</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Dosage Form</label>
+                        </div>
+                        <div class="col-md-2" style="padding-right: 0;">
+                            <ui-select class="form-control form-white input-sm" ng-model="frmProductBrief.DosageFormCode" theme="select2" ng-disabled="disabled" required>
+                                <ui-select-match placeholder="Select a Dosage Form">{{$select.selected.DosageName}}</ui-select-match>
+                                <ui-select-choices repeat="dosageForm.DosageCode as dosageForm in DosageForms | propsFilter: {DosageName: $select.search}">
+                                    <div ng-bind-html="dosageForm.DosageName | highlight: $select.search"></div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Shape & Size</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.ShapeSize.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="ShapeSize" name="ShapeSize" ng-maxlength="200" placeholder="" ng-model="ShapeSize">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Color</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.ColorProdDescription.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="ColorProdDescription" name="ColorProdDescription" ng-maxlength="100" ng-model="ColorProdDescription">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Flavour</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.Flavour.$error.maxlength}" style="padding-right: 0;">
+                            <input type="text" class="form-control form-white input-sm" id="Flavour" name="Flavour" ng-maxlength="100" ng-model="Flavour">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Others</label>
+                        </div>
+                        <div class="col-md-6" ng-class="{'has-error':frmProductBrief.OtherProdDescription.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="OtherProdDescription" name="OtherProdDescription" ng-maxlength="200" ng-model="OtherProdDescription">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend> Primary Packaging</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Form</label>
+                        </div>
+                        <div class="col-md-10" ng-class="{'has-error':frmProductBrief.FormPrimaryPkg.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="FormPrimaryPkg" name="FormPrimaryPkg" ng-maxlength="100" ng-model="FormPrimaryPkg">
+                        </div>
+                    </div>
+
+                    @*<p class="bg-blue">Types of Container</p>*@
+                    <h3 style="margin: 6px 0px 10px 0px;"><strong>Types of Container:</strong></h3>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Material</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.Material.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="Material" name="Material" ng-maxlength="100" ng-model="Material">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Type</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.Type.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="Type" name="Type" ng-maxlength="100" ng-model="Type">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Size & Volume</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.SizeVolumn.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="SizeVolumn" name="SizeVolumn" ng-maxlength="100" ng-model="SizeVolumn">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Caps</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.Caps.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="Caps" name="Caps" ng-maxlength="100" ng-model="Caps">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Color</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.ColorContainer.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="ColorContainer" name="ColorContainer" ng-maxlength="100" ng-model="ColorContainer">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Printing</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.Printing.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="Printing" name="Printing" ng-maxlength="100" ng-model="Printing">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Additional Item</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.AdditionalItem.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="AdditionalItem" name="AdditionalItem" ng-maxlength="100" ng-model="AdditionalItem">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Others</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.OtherContainer.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="OtherContainer" name="OtherContainer" ng-maxlength="200" ng-model="OtherContainer">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Label</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.Lebel.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="Lebel" name="Lebel" ng-maxlength="100" ng-model="Lebel">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2" style="padding-right:  0;padding-left: 25px;">
+                            <label class="control-label input-sm " style="padding: 0">Others (Primary Packaging)</label>
+                        </div>
+                        <div class="col-md-10" ng-class="{'has-error':frmProductBrief.OtherPriPackaging.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="OtherPriPackaging" name="OtherPriPackaging" ng-maxlength="100" ng-model="OtherPriPackaging">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend> Secondary Packaging</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Inner Carton</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.InnerCarton.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="InnerCarton" name="InnerCarton" ng-maxlength="100" ng-model="InnerCarton">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Insert/DS</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.InsertDS.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="InsertDS" name="InsertDS" ng-maxlength="100" ng-model="InsertDS">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Leaflet</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.Leaflet.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="Leaflet" name="Leaflet" ng-maxlength="100" ng-model="Leaflet">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Additional Item</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.AdditionalItemSecPackaging.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="AdditionalItemSecPackaging" name="AdditionalItemSecPackaging" ng-maxlength="100" ng-model="AdditionalItemSecPackaging">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm ">Outer Carton</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.OuterCarton.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="OuterCarton" name="OuterCarton" ng-maxlength="100" ng-model="OuterCarton">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Others</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmProductBrief.OtherSecPackaging.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="OtherSecPackaging" name="OtherSecPackaging" ng-maxlength="100" ng-model="OtherSecPackaging">
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ProjectListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProjectList" ui-grid="gridProjectListOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ProjectBriefListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Product Brief List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProjectBriefList" ui-grid="gridProjectBriefListOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

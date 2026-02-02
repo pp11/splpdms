@@ -1,0 +1,288 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .number {
+        text-align: right;
+    }
+</style>
+<script src="~/Areas/FD/ngCode/frmManufacturingFeasibilityStudy.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+
+    </div>
+    <div class="form-horizontal" ng-form="frmManufacturingFeasibilityStudy">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmManufacturingFeasibilityStudy.$invalid}" ng-disabled="frmManufacturingFeasibilityStudy.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded"  ng-hide="SearchPerm == 'NO'" ng-click="GetProposalManufactureList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>General Product Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Proposal No</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control form-white input-sm clickable" placeholder="Please Double Click Here" id="ProposalNo" ng-dblclick="GetProposalList()" ng-model="ProposalNo" readonly required>
+                            <input type="hidden" ng-model="uiID" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-2" style="padding-right:  0;padding-left: 25px;">
+                            <label class="control-label input-sm" style="padding: 0">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="text" class="form-control input-sm" id="GenericStrength" ng-model="GenericStrength" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm">Therapeutic Class</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control input-sm" id="TherapeuticClass" placeholder="" ng-model="TherapeuticClass" disabled>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Pack Size</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="PackSize" placeholder="" ng-model="PackSize" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm  required">Name of API</label>
+                        </div>
+                        <div class="col-md-10" ng-class="{'has-error':frmManufacturingFeasibilityStudy.NameOfAPI.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="NameOfAPI" name="NameOfAPI" ng-maxlength="500" ng-model="NameOfAPI" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2" style="padding-right: 0">
+                            <label class="control-label input-sm required" >Compendial of Ref. of RM</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmManufacturingFeasibilityStudy.CompendialRM.$error.maxlength}">
+                            <textarea class="form-control  form-white input-sm" rows="1" id="CompendialRM" name="CompendialRM" ng-maxlength="500" ng-model="CompendialRM" required></textarea>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required" >Compendial of Ref. of Product</label>
+                        </div>
+                        <div class="col-md-3" ng-class="{'has-error':frmManufacturingFeasibilityStudy.CompendialProduct.$error.maxlength}">
+                            <textarea class="form-control  form-white input-sm" rows="1" id="CompendialProduct" name="CompendialProduct" ng-maxlength="500" ng-model="CompendialProduct" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-2" style="padding-right:0;padding-left:25px;">
+                            <label class="control-label input-sm required" style="padding: 0">Proposed Sales Forecast</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmManufacturingFeasibilityStudy.ProposedSalesForeCast.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm number" id="ProposedSalesForeCast" name="ProposedSalesForeCast" ng-maxlength="50"  ng-model="ProposedSalesForeCast" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">Capacity of Production </label>
+                        </div>
+                        <div class="col-md-3" ng-class="{'has-error':frmManufacturingFeasibilityStudy.CapacityOfProduction.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="CapacityOfProduction" name="CapacityOfProduction" ng-maxlength="100" ng-model="CapacityOfProduction" required>
+                        </div>
+                        </div>
+                    <div class="form-group">
+                        <div class="col-md-2" style="padding-right:  0;padding-left: 25px;">
+                            <label class="control-label input-sm required" style="padding: 0">Storage Condition of RM</label>
+                        </div>
+                        <div class="col-md-10" ng-class="{'has-error':frmManufacturingFeasibilityStudy.StorageCondition.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="StorageCondition" name="StorageCondition" ng-maxlength="100" ng-model="StorageCondition" required/>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend class="collapsable clickable"><i class="fa fa-plus-square-o"></i>RLD/Reference Product Information</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Name of Product</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmManufacturingFeasibilityStudy.RldProductName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="RldProductName" name="RldProductName" ng-maxlength="200" ng-model="RldProductName" required>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Name of API</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmManufacturingFeasibilityStudy.RldAPI.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="RldAPI" name="RldAPI" ng-maxlength="200" ng-model="RldAPI" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Manufacturer</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmManufacturingFeasibilityStudy.RldManufacturer.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="RldManufacturer" name="RldManufacturer" ng-maxlength="200" ng-model="RldManufacturer" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Dosage Form</label>
+                        </div>
+                        <div class="col-md-4">
+                            <ui-select class="form-control form-white input-sm" ng-model="frmManufacturingFeasibilityStudy.RldDosageFormCode" theme="select2" required>
+                                <ui-select-match placeholder="Select a Dosage Form">{{$select.selected.DosageName}}</ui-select-match>
+                                <ui-select-choices repeat="dosageForm.DosageCode as dosageForm in DosageForms | propsFilter: {DosageName: $select.search}">
+                                    <div ng-bind-html="dosageForm.DosageName | highlight: $select.search"></div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Strength</label>
+                        </div>
+                        <div class="col-md-2" ng-class="{'has-error':frmManufacturingFeasibilityStudy.RldStrengthCode.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="RldStrengthCode" name="RldStrengthCode" ng-maxlength="50" ng-model="RldStrengthCode" required>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required" style="padding: 0">Storage Condition of RLD</label>
+                        </div>
+                        <div class="col-md-6" ng-class="{'has-error':frmManufacturingFeasibilityStudy.RldStorageCondition.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="RldStorageCondition" name="RldStorageCondition" ng-maxlength="100" ng-model="RldStorageCondition" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Pack Size</label>
+                        </div>
+                        <div class="col-md-2">
+                            <ui-select class="form-control form-white input-sm" ng-model="frmManufacturingFeasibilityStudy.RldPackSize" theme="select2" required>
+                                <ui-select-match placeholder="Select a Pack Size">{{$select.selected.PackSizeName}}</ui-select-match>
+                                <ui-select-choices repeat="packSize.PackSizeCode as packSize in PackSizes | propsFilter: {PackSizeName: $select.search}">
+                                    <div ng-bind-html="packSize.PackSizeName | highlight: $select.search"></div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">Packaging Mode</label>
+                        </div>
+                        <div class="col-md-2">
+                            <ui-select class="form-control form-white input-sm" ng-model="frmManufacturingFeasibilityStudy.RldModeOfPackaging" theme="select2" required>
+                                <ui-select-match placeholder="Select a Packaging">{{$select.selected.PackagingName}}</ui-select-match>
+                                <ui-select-choices repeat="packaging.PackagingCode as packaging in Packagings | propsFilter: {PackagingName: $select.search}">
+                                    <div ng-bind-html="packaging.PackagingName | highlight: $select.search"></div>
+                                </ui-select-choices>
+                            </ui-select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label input-sm required">RLD References</label>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-control form-white input-sm" id="RldReferences" ng-model="RldReferences" ng-init="RldReferences='TechnicalPapers'" required>
+                                <option value="TechnicalPapers">Technical Papers</option>
+                                <option value="ClinicalTrial">Clinical Trial</option>
+                                <option value="Reference">Reference</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Launching Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">First Marketed By (Company)</label>
+                        </div>
+                        <div class="col-md-3" ng-class="{'has-error':frmManufacturingFeasibilityStudy.FirstMarketedCompany.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="FirstMarketedCompany" name="FirstMarketedCompany" ng-maxlength="150" ng-model="FirstMarketedCompany" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">Trade Name</label>
+                        </div>
+                        <div class="col-md-3" ng-class="{'has-error':frmManufacturingFeasibilityStudy.FirstMarketedTradeName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="FirstMarketedTradeName"  name="FirstMarketedTradeName" ng-maxlength="150" ng-model="FirstMarketedTradeName" required>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Risk Management & Related Impact</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm required">Risk Assessment</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmManufacturingFeasibilityStudy.RiskAssessment.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="RiskAssessment" name="RiskAssessment" ng-maxlength="1500" ng-model="RiskAssessment" required></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="ProposalInfoModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Proposal List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProposalInfo" ui-grid="gridProposalInfoOptions" class="grid" style=" height: 350px; width: 100%;" ui-grid-pagination ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="ManufactureModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Manufacturing Feasibility Study List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridManufacture" ui-grid="gridManufactureOptions" class="grid" style=" height: 350px; width: 100%;" ui-grid-pagination ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

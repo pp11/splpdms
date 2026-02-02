@@ -1,0 +1,95 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Areas/Transaction/ngCode/frmTargetMarketInfo.js"></script>
+
+<div ng-app="myApp" ng-controller="targetMarketInfoCtrl">
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" style="top: 50%; left: 50%;" />
+    </div>
+    <div class="form-horizontal" ng-form="frmTargetMarketInfo">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>@*{{FormTitle}}*@Target Market Info</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmTargetMarketInfo.$invalid}" ng-disabled="frmTargetMarketInfo.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetTargetMarketList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue" style="text-align: left">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label input-sm ">Target Market Code</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control input-sm" placeholder="Auto Generated" ng-model="TargetMarketCode" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <div class="col-md-3">
+                        <label class="control-label input-sm required">Target Market Name</label>
+                    </div>
+                    @*<div class="col-md-5 top" ng-class="{'has-error':frmCompanyInfo.CompanyName.$error.maxlength}">*@
+                    <div class="col-md-4 " ng-class="{'has-error':frmTargetMarketInfo.TargetMarketName.$error.maxlength}">
+
+                        <input type="text" class="form-control form-white input-sm" name="TargetMarketName" ng-maxlength="50" placeholder="Target Market Name" ng-model="TargetMarketName" required>
+                        @*<span ng-show=" frmCompanyInfo.CompanyName.$error.maxlength" class="tooltiptext tooltip-right " ng-cloak>Please insert   &nbsp;Book Name.</span>*@
+                        <input type="hidden" ng-model="TargetMarketID" />
+                    </div>
+                </div>
+
+                @*<div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label input-sm">Address</label>
+                    </div>
+                    <div class="col-md-4" ng-class="{'has-error':frmCompanyInfo.CompanyAddress.$error.maxlength}">
+                        <textarea class="form-control form-white input-sm" ng-maxlength="150" row="3" ng-model="CompanyAddress" name="CompanyAddress" placeholder="Company Address"></textarea>
+                    </div>
+                </div>*@
+
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label input-sm required">Status</label>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control form-white input-sm" ng-model="TargetMarketStatus" required>
+                            @*<option value="">Please Select</option>*@
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="targetMarketInfoModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Target Market List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div ui-grid="gridTargetMarketInfoOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

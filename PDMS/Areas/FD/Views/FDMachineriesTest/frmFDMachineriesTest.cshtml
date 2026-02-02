@@ -1,0 +1,173 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/FD/ngCode/frmFDMachineriesTest.js"></script>
+
+<div ng-app="myApp" ng-controller="FDMachineriesTestCtrl">
+    
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmFDMachineriesTest">
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmFDMachineriesTest.$invalid}" ng-disabled="frmFDMachineriesTest.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="ResetData()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="SearchData()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                <fieldset>
+                    <legend>Project Information</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <input type="hidden" class="form-control form-white input-sm" id="FDMachineriesTestID" ng-model="uiID">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label required input-sm">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Double click here to select project"  ng-model="ProjectNo" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm pull-right">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control input-sm" id="GenericStrength" row="3" ng-model="GenericStrength" disabled></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>DQ IQ OQ PQ Test Info</legend>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Start Date </label>
+                        </div>
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev=' <i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="StartDate" ng-model="StartDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" placeholder="Calendar" readonly required />
+                            </datepicker>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="control-label input-sm ">End Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <datepicker date-format="dd/MM/yyyy"
+                                        date-week-start-day="0"
+                                        button-prev='<i class="fa fa-arrow-circle-left"></i>'
+                                        button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                <input id="End" ng-model="EndDate" type="text" class="angular-datepicker-input form-white input-sm form-control clickable" placeholder="Calendar" readonly />
+                            </datepicker>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <input type="hidden" class="form-control form-white input-sm" id="TestedBy" ng-model="TestedBy">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Remarks</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmFDMachineriesTest.Remarks.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" id="Remarks" row="3" ng-model="Remarks" name="Remarks" ng-maxlength="500"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Document Information</legend>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm ">Document Name</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmFDMachineriesTest.DocName.$error.maxlength}">
+                            <input type="text" class="form-control form-white input-sm" id="DocName" name="DocName" ng-model="DocName" ng-maxlength="50">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="file" style="background-color: #e2ebef;" class="form-control form-white input-sm" id="DocFile" ng-model="DocFile">
+                        </div><div class="col-md-2">
+
+                            <button class="btn btn-sm btn-embossed btn-primary btn-rounded" ng-class="{'btn-transparent': frmFDMachineriesTest.$invalid}" ng-disabled="frmFDMachineriesTest.$invalid" ng-click="UploadDocument('FDMachineriesTest','ProjectNo')"><i class="fa fa-upload"></i>&nbspUpload</button>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left: -2px;">
+
+                        <div id="gridDo" ui-grid="gridDocOptions" ui-grid-cell-selection ui-grid-cellNav ui-grid-edit  class="grid" style="height: 150px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        <div class="modal fade" id="ProjectListModal" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="panel-content bg-light-blue">
+                        <div class="modal-header">
+                            <h2 class="panel-title">Project List</h2>
+                            <button type="button" id="modalClosex" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div id="gridProjectList" ui-grid="gridProjectListOptions" class="grid" ui-grid-pagination style=" height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="SearchModal" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="panel-content bg-light-blue">
+                        <div class="modal-header">
+                            <h2 class="panel-title">DQ IQ OQ PQ Test</h2>
+                            <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div id="SearchGrid" ui-grid="SearchGrid" class="grid" ui-grid-pagination style=" height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,153 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/FD/ngCode/frmManufacturingFeasibilityReport.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+    
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmManufacturingFeasibilityReport">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmManufacturingFeasibilityReport.$invalid}" ng-disabled="frmManufacturingFeasibilityReport.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="button" class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetFeasibilityReportList()"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+
+                <fieldset>
+                    <legend>General Product Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Proposal No</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control form-white input-sm clickable" id="ProposalNo" name="ProposalNo" placeholder="Please Double Click Here" ng-dblclick="GetProposalList()" ng-model="ProposalNo" readonly required>
+                            <input type="hidden" ng-model="uiID"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Generic & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control  input-sm" id="GenericStrength" ng-model="GenericStrength" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Therapeutic Class</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control  input-sm" id="TherapeuticClass" ng-model="TherapeuticClass" disabled>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm  ">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Packing Mode</label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control input-sm" id="Packaging" ng-model="Packaging" readonly="">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label  input-sm">Pack Size</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="PackSize" ng-model="PackSize" disabled>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Comments</legend>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm " style="color:#f90000">Special Precaution</label>
+                        </div>
+                        <div class="col-md-4" ng-class="{'has-error':frmManufacturingFeasibilityReport.SpecialPrecautions.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="1" id="SpecialPrecaution" name="SpecialPrecaution" ng-maxlength="2500" ng-model="SpecialPrecaution" placeholder="Special Precaution"></textarea>
+                        </div>
+                        <div class="col-md-1">
+                        </div>
+                            <div class="col-md-3">
+                                @*<a class="btn btn-embossed btn-success btn-rounded" href="/FD/FDRpt/frmFDRpt" target="_blank" ng-class="{'btn-transparent': frmManufacturingFeasibilityReport.$invalid}" ng-disabled="frmManufacturingFeasibilityReport.$invalid"><i class="fa fa-file"></i>&nbspView Comments</a>*@
+                                <a class="btn btn-embossed btn-success btn-rounded" href="#" ng-click="GetMFStudyRPT()"  ng-class="{'btn-transparent': frmManufacturingFeasibilityReport.ProposalNo.$error.required}" ng-disabled="frmManufacturingFeasibilityReport.ProposalNo.$error.required"><i class="fa fa-file"></i>&nbspView Comments</a>
+                               </div>
+                        </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required">Comments</label>
+                        </div>
+                        <div class="col-md-9" ng-class="{'has-error':frmManufacturingFeasibilityReport.Comments.$error.maxlength}">
+                            <textarea class="form-control form-white input-sm" rows="2" id="Comments" name="Comments" ng-maxlength="2500" ng-model="Comments" placeholder="Comments" required></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="ProposalInfoModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Proposal List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProposalInfo" ui-grid="gridProposalInfoOptions" class="grid" style="height: 350px; width: 100%;" ui-grid-pagination ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="MFReportModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Manufacturing Feasibility Report List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridMFReport" ui-grid="gridMFReportOptions" class="grid" style="height: 350px; width: 100%;" ui-grid-pagination ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

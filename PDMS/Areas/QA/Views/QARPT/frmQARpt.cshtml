@@ -1,0 +1,216 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/QA/ngCode/frmQARpt.js"></script>
+
+@using (Html.BeginForm("frmQARpt", "QARpt", FormMethod.Post, new { target = "_blank", name = "H1Form", id = "H1Form" }))
+{
+
+    <div ng-app="myApp" ng-controller="myCtrl">
+    
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmQARpt">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            @*<strong>{{FormTitle}}</strong>*@
+                            <strong>Reports : QA</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button type="button" class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button type="submit" class="btn btn-embossed btn-success btn-rounded" ng-class="{'btn-transparent': frmQARpt.$invalid}" ng-disabled="frmQARpt.$invalid" ng-hide="SearchPerm == 'NO'"><i class="fa fa-search"></i>&nbsp View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-content bg-light-blue">
+                @if (ViewBag.Msg != "")
+                {
+                    <div class="alert alert-warning alert-dismissible">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        <strong>Warning!</strong> @ViewBag.Msg!
+                    </div>
+                }
+                <div class="row">
+                    <div class="col-md-5">
+                        <fieldset>
+                            <legend>Report List</legend>
+                            <!--update-->
+                            <!--update-->
+                            @*<div class="row">
+                                        <div class="col-md-2"></div>
+                                        <div class="col-md-10">
+                                            <label class="radio-inline input-sm">
+                                                <input type="radio" class="r" ng-click="ProposalClick()" ng-model="QALogbook" name="ReportName" value="QA Logbook"><b>QA Logbook</b>
+                                            </label>
+                                        </div>
+                                    </div>*@
+
+                            @*<div class="row">
+                                        <div class="col-md-2"></div>
+                                        <div class="col-md-10">
+                                            <label class="radio-inline input-sm">
+                                                <input type="radio" ng-click="ProjectClick()" ng-model="EmployeeAssignment" name="ReportName" value="Project wise Employee Assignment"><b>Project wise Employee Assignment</b>
+                                            </label>
+                                        </div>
+                                    </div>*@
+
+                            <div class="row">
+                                <div id="gridReport" ui-grid="gridReportOptions" ui-grid-cell-selection ui-grid-cellNav class="grid" style="margin-left: 10px; height: 250px; width: 96%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-md-7">
+                        <fieldset>
+                            <legend>Parameter List</legend>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">Report Name</label>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control input-sm clickable" name="ReportName" ng-model="ReportName" readonly/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm required">From</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <datepicker date-format="dd/MM/yyyy"
+                                                date-week-start-day="0"
+                                                button-prev='
+                                                    <i class="fa fa-arrow-circle-left"></i>'
+                                                button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                        <input id="FromDate" name="FromDate" ng-model="FromDate" type="text" placeholder="Calender" class="angular-datepicker-input form-white input-sm form-control clickable" autocomplete="off" required readonly/>
+                                    </datepicker>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="control-label input-sm required">To</label>
+                                </div>
+                                <div class="col-md-3">
+
+                                    <datepicker date-format="dd/MM/yyyy"
+                                                date-week-start-day="0"
+                                                button-prev='
+                                                    <i class="fa fa-arrow-circle-left"></i>'
+                                                button-next='<i class="fa fa-arrow-circle-right"></i>'>
+                                        <input id="ToDate" name="ToDate" ng-model="ToDate" type="text" placeholder="Calender" class="angular-datepicker-input form-white input-sm form-control clickable" autocomplete="off" required readonly/>
+                                    </datepicker>
+                                </div>
+                            </div>
+
+                            <div ng-show="companyDtls" class="row">
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm ">Company</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-control input-sm form-white input-sm" id="CompanyCode" ng-model="CompanyCode" data-ng-options="c.CompanyCode as c.CompanyName for c in compListCombo" ng-change="GetUnitByCompany()">
+                                        <option value="">Please Select</option>
+                                    </select>
+                                    <input type="text" name="CompanyCode" ng-model="SelComCode" style="display: none"/>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <label class="control-label input-sm ">Unit</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-control form-white input-sm" id="UnitCode" ng-change="GetCompanyUnitCode()" ng-model="CompUnitCode" data-ng-options="c.CompUnitCode as c.CompUnitName for c in unitListCombo">
+                                        <option value="">Please Select</option>
+                                    </select>
+                                    <input type="text" name="CompanyUnitCode" ng-model="SelComUnitCode" style="display: none"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="control-label input-sm">{{labelValue}}</label>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" name="ReportData" ng-model="ReportData" class="form-control form-white input-sm clickable" ng-dblclick="GetReportData()" id="ProposalNo" readonly placeholder="Please Double Click Here" required>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="ProjectModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Product Proposal List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridNewProposalApprovbyCoordinator" ui-grid="gridProjectOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="GanttChartModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridGanttChart" ui-grid="gridGanttChartOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="ProjectBriefListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project Brief List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProjectBriefList" ui-grid="gridProjectBriefListOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="ProjectMappingListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProjectMappingList" ui-grid="gridProjectMappingListOptions" class="grid" style="padding-left: 1%; height: 350px; width: 98.6%;" ui-grid-auto-resize ui-grid-resize-columns></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+}

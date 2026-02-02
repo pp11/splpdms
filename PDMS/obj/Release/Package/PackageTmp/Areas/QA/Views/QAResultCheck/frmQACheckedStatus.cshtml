@@ -1,0 +1,230 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Areas/QA/ngCode/frmQACheckedStatus.js"></script>
+
+<div ng-app="myApp" ng-controller="myCtrl">
+
+    <div class="loader ng-cloak LoaderStyle" data-loading>
+        <img src="~/assets/images/square_loading.gif" width="100px;" height="100px;" />
+    </div>
+
+    <div class="form-horizontal" ng-form="frmQACheckedStatus">
+
+        <div class="panel panel-default">
+            <div class="panel-header bg-aero">
+                <div class="form-group  ">
+                    <div class="col-md-5">
+                        <h2 class="panel-title">
+                            <strong>{{FormTitle}}</strong>
+                            <strong hidden>{{MenuName}}</strong>
+                        </h2>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="text-right  m-t-10">
+                            <button class="btn btn-embossed btn-primary btn-rounded" ng-click="SaveData()" ng-class="{'btn-transparent': frmQACheckedStatus.$invalid}" ng-disabled="frmQACheckedStatus.$invalid" ng-hide="ViewPerm == 'NO'"><i class="fa fa-save"></i>&nbsp{{btnSaveValue}}</button>
+                            <button class="btn btn-embossed btn-danger btn-rounded" ng-click="Reset()"><i class="fa fa-refresh"></i>&nbsp Reset</button>
+                            <button class="btn btn-embossed btn-success btn-rounded" ng-hide="SearchPerm == 'NO'" ng-click="GetQACheckList()" ng-hide="SearchPerm == 'NO'"><i class="fa fa-search"></i>&nbspSearch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-content bg-light-blue">
+
+                <fieldset>
+                    <legend>Project Information</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required ">Project No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control form-white input-sm clickable" ng-dblclick="GetProjectList()" id="ProjectNo" readonly placeholder="Please Double Click Here" ng-model="ProjectNo" required>
+                            @*<input type="hidden" id="ReqMstrID" ng-model="uiID" />*@
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Dosage Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="DosageForm" ng-model="DosageForm" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Generic Name & Strength</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control  input-sm" rows="1" id="GenericStrength" ng-model="GenericStrength" disabled required></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <br />
+
+                <fieldset>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">QA Control No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" readonly ng-model="QAControlNo" disabled >
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Vendor Batch No</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="BatchNo" ng-model="BatchNo" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm  ">Item Name</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" disabled ng-model="ItemName">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Item Type</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control  input-sm" id="ItemTypeName" ng-model="ItemTypeName" disabled>
+                            <input type="hidden" ng-model="ItemTypeCode" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Manufacturer Name</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control  input-sm" rows="1" id="ManufacturerName" ng-model="ManufacturerName" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Supplier Name</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control input-sm" rows="1" id="SupplierName" ng-model="SupplierName" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">Local Agent Name</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control input-sm" rows="1" id="LocalAgentName" ng-model="LocalAgentName" disabled></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">RM Result</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" disabled ng-model="Result">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm">RM Result Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="QAShareDate" ng-model="QAShareDate" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm"> QA Result</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="QAResult" ng-model="QAResult" disabled>
+                            <input type="hidden" ng-model="uiID" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">QA Result Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="ResultShareDate" ng-model="ResultShareDate" disabled>
+                        </div>
+                    </div>
+
+                    
+                </fieldset>
+
+                <br />
+
+                <fieldset>
+                    <legend>QA Feedback</legend>
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label  input-sm required"> Approval Status</label>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control form-white input-sm" id="CheckedStatus" ng-model="CheckedStatus" ng-init="CheckedStatus='Approved'" required>
+                                <option value="Approved">Approved</option>
+                                <option value="NotApproved">Not Approved</option>
+                            </select>
+                            <input type="hidden" ng-model="uiID" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Approval Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control input-sm" id="CheckedDate" ng-model="CheckedDate" disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label input-sm">Remarks</label>
+                        </div>
+                        <div class="col-md-9">
+                            <textarea class="form-control form-white input-sm" rows="1" id="Remarks" ng-model="Remarks"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ProjectListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">Project List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridProposalList" ui-grid="gridProposalListOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="CheckListModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="panel-content bg-light-blue">
+                    <div class="modal-header">
+                        <h2 class="panel-title">QA Check List</h2>
+                        <button type="button" id="modalClose" class="close" data-dismiss="modal" aria-hidden="true"><i class="icons-office-52"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div id="gridCheckList" ui-grid="gridCheckListOptions" class="grid" ui-grid-pagination style="height: 350px; width: 100%;" ui-grid-auto-resize></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="PDMSModelsStoreContainer" CdmEntityContainer="PDMSSecurityEntities">
+    <EntitySetMapping Name="Audit_Trail">
+      <EntityTypeMapping TypeName="PDMS.Models.Audit_Trail">
+        <MappingFragment StoreEntitySet="Audit_Trail">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Action_By" ColumnName="Action_By" />
+          <ScalarProperty Name="Terminal" ColumnName="Terminal" />
+          <ScalarProperty Name="Action_Date" ColumnName="Action_Date" />
+          <ScalarProperty Name="Activity_Type" ColumnName="Activity_Type" />
+          <ScalarProperty Name="Action_Form" ColumnName="Action_Form" />
+          <ScalarProperty Name="Action_Table" ColumnName="Action_Table" />
+          <ScalarProperty Name="Transaction_ID" ColumnName="Transaction_ID" />
+          <ScalarProperty Name="Project_Name" ColumnName="Project_Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MailTracks">
+      <EntityTypeMapping TypeName="PDMS.Models.MailTrack">
+        <MappingFragment StoreEntitySet="MailTrack">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ProNo" ColumnName="ProNo" />
+          <ScalarProperty Name="TriggerType" ColumnName="TriggerType" />
+          <ScalarProperty Name="MailTo" ColumnName="MailTo" />
+          <ScalarProperty Name="FormName" ColumnName="FormName" />
+          <ScalarProperty Name="MailTime" ColumnName="MailTime" />
+          <ScalarProperty Name="MailStatus" ColumnName="MailStatus" />
+          <ScalarProperty Name="SpecialMsg" ColumnName="SpecialMsg" />
+          <ScalarProperty Name="MailTypeID" ColumnName="MailTypeID" />
+          <ScalarProperty Name="SMTPServer" ColumnName="SMTPServer" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MLConfs">
+      <EntityTypeMapping TypeName="PDMS.Models.MLConf">
+        <MappingFragment StoreEntitySet="MLConf">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MH_ID" ColumnName="MH_ID" />
+          <ScalarProperty Name="SM_ID" ColumnName="SM_ID" />
+          <ScalarProperty Name="SM_Url" ColumnName="SM_Url" />
+          <ScalarProperty Name="Act_Type" ColumnName="Act_Type" />
+          <ScalarProperty Name="Dept_Code" ColumnName="Dept_Code" />
+          <ScalarProperty Name="Emp_ID" ColumnName="Emp_ID" />
+          <ScalarProperty Name="ML_ID" ColumnName="ML_ID" />
+          <ScalarProperty Name="Notify_For" ColumnName="Notify_For" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MLMngs">
+      <EntityTypeMapping TypeName="PDMS.Models.MLMng">
+        <MappingFragment StoreEntitySet="MLMng">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ML_Name" ColumnName="ML_Name" />
+          <ScalarProperty Name="Mail_Sub" ColumnName="Mail_Sub" />
+          <ScalarProperty Name="Mail_Body" ColumnName="Mail_Body" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MNConfs">
+      <EntityTypeMapping TypeName="PDMS.Models.MNConf">
+        <MappingFragment StoreEntitySet="MNConf">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="SM_ID" ColumnName="SM_ID" />
+          <ScalarProperty Name="MH_ID" ColumnName="MH_ID" />
+          <ScalarProperty Name="RL_ID" ColumnName="RL_ID" />
+          <ScalarProperty Name="Sv" ColumnName="Sv" />
+          <ScalarProperty Name="Vw" ColumnName="Vw" />
+          <ScalarProperty Name="Dl" ColumnName="Dl" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RLs">
+      <EntityTypeMapping TypeName="PDMS.Models.RL">
+        <MappingFragment StoreEntitySet="RL">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Nm" ColumnName="Nm" />
+          <ScalarProperty Name="Priority" ColumnName="Priority" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RLConfs">
+      <EntityTypeMapping TypeName="PDMS.Models.RLConf">
+        <MappingFragment StoreEntitySet="RLConf">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="RL_ID" ColumnName="RL_ID" />
+          <ScalarProperty Name="Emp_ID" ColumnName="Emp_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RPTConfs">
+      <EntityTypeMapping TypeName="PDMS.Models.RPTConf">
+        <MappingFragment StoreEntitySet="RPTConf">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="FormName" ColumnName="FormName" />
+          <ScalarProperty Name="Rpt_ID" ColumnName="Rpt_ID" />
+          <ScalarProperty Name="RL_ID" ColumnName="RL_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RPTMngs">
+      <EntityTypeMapping TypeName="PDMS.Models.RPTMng">
+        <MappingFragment StoreEntitySet="RPTMng">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="FormName" ColumnName="FormName" />
+          <ScalarProperty Name="ReportName" ColumnName="ReportName" />
+          <ScalarProperty Name="RptCode" ColumnName="RptCode" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SecMHs">
+      <EntityTypeMapping TypeName="PDMS.Models.SecMH">
+        <MappingFragment StoreEntitySet="SecMH">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Seq" ColumnName="Seq" />
+          <ScalarProperty Name="Nm" ColumnName="Nm" />
+          <ScalarProperty Name="CssClass" ColumnName="CssClass" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SecSMs">
+      <EntityTypeMapping TypeName="PDMS.Models.SecSM">
+        <MappingFragment StoreEntitySet="SecSM">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Seq" ColumnName="Seq" />
+          <ScalarProperty Name="Nm" ColumnName="Nm" />
+          <ScalarProperty Name="Url" ColumnName="Url" />
+          <ScalarProperty Name="MH_ID" ColumnName="MH_ID" />
+          <ScalarProperty Name="CssClass" ColumnName="CssClass" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserLogins">
+      <EntityTypeMapping TypeName="PDMS.Models.UserLogin">
+        <MappingFragment StoreEntitySet="UserLogin">
+          <ScalarProperty Name="LogID" ColumnName="LogID" />
+          <ScalarProperty Name="Username" ColumnName="Username" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VW_Login">
+      <EntityTypeMapping TypeName="PDMS.Models.VW_Login">
+        <MappingFragment StoreEntitySet="VW_Login">
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
+          <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+          <ScalarProperty Name="Username" ColumnName="Username" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="DesignationCode" ColumnName="DesignationCode" />
+          <ScalarProperty Name="DesignationName" ColumnName="DesignationName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="DepartmentCode" ColumnName="DepartmentCode" />
+          <ScalarProperty Name="DepartmentName" ColumnName="DepartmentName" />
+          <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+          <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+          <ScalarProperty Name="UnitCode" ColumnName="UnitCode" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>
